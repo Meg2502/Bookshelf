@@ -6,7 +6,7 @@ using System.Text;
 using BookshelfDAL.Book;
 using TestProject.FakeRepos;
 
-namespace TestProject
+namespace TestProject.UnitTest
 {
     [TestClass]
     public class AddBookTest

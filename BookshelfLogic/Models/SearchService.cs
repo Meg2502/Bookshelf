@@ -18,7 +18,7 @@ namespace BookshelfBL.Models
         public SearchResult GetSearchResults(string searchstring)
         {
             SearchResult results = new SearchResult();
-
+ 
             foreach (BookDTO dto in _repo.GetBookSearchResults(searchstring))
             {
                 results.Books.Add(new BookSearchModel(dto.Id, dto.Title, dto.AuthorName));

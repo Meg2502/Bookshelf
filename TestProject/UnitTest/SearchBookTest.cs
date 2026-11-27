@@ -1,6 +1,8 @@
 ﻿using BookshelfBL;
 using BookshelfBL.Models;
+using BookshelfDAL.Author;
 using BookshelfDAL.Book;
+using MySqlX.XDevAPI.Common;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -8,24 +10,99 @@ using TestProject.FakeRepos;
 
 namespace TestProject.UnitTest
 {
+    [TestClass]
     public class SearchBookTest
     {
-        [TestMethod]
-        public void EnterNameorTitle_Search_ShowResults()
+        [DataTestMethod]
+        [DataRow("The alchemist", 1, 0)]
+        [DataRow("Alchemist", 1, 0)]
+        [DataRow("Paulo", 0, 1)]
+        [DataRow("Coehlo", 0, 1)]
+        public void EnterNameorTitle_Search_ShowResults(string searchString, int expectedBooks, int expectedAuthors)
         {
             //Arrange
-            FakeBookRepository bookrepository = new FakeBookRepository();
-            BookService service = new BookService(bookrepository);
-            FakeAuthorRepository authorRepository = new FakeAuthorRepository();
-         //   AuthorService authorservice = new AuthorService(authorservice);
+            FakeSearchRepository repo = new FakeSearchRepository();
+            SearchService service = new SearchService(repo);
 
-            //
+            repo.Books.Add(new BookDTO
+            {
+                Id = 1,
+                Title = "The Alchemist",
+                AuthorName = "Paulo Coehlo"
+            });
+
+            repo.Authors.Add(new AuthorDTO
+            {
+                Id = 1,
+                Name = "Paulo Coehlo",
+                Birthdate = new DateOnly(1959, 11, 1)
+            });
+
+            //act
+            SearchResult result = service.GetSearchResults(searchString);
+
+
+            //Assert
+            Assert.AreEqual(expectedBooks, result.Books.Count);
+            Assert.AreEqual(expectedAuthors, result.Authors.Count);
         }
 
         [TestMethod]
-        public void EnterNameorTitle_Search_NoResultsFound()
+        [DataRow("The alchemist", 0, 0)]
+        [DataRow("Alchemist", 0, 0)]
+        [DataRow("Paulo", 0, 0)]
+        [DataRow("Coehlo", 0, 0)]
+        public void EnterNameorTitle_Search_NoResultsFound(string searchString, int expectedBooks, int expectedAuthors)
         {
+            //Arrange
+            FakeSearchRepository repo = new FakeSearchRepository();
+            SearchService service = new SearchService(repo);
 
+            //act
+            SearchResult result = service.GetSearchResults(searchString);
+
+
+            //Assert
+            Assert.AreEqual(expectedBooks, result.Books.Count);
+            Assert.AreEqual(expectedAuthors, result.Authors.Count);
+
+        }
+
+        [TestMethod]
+        public void NoSearchEntered_Search_NoResultsFound()
+        {
+            //Arrange
+            FakeSearchRepository repo = new FakeSearchRepository();
+            FakeAuthorRepository authorRepository = new FakeAuthorRepository();
+            FakeBookRepository bookRepository = new FakeBookRepository();
+            SearchService service = new SearchService(repo);
+
+            bookRepository.Books.Add(new BookDTO
+            {
+                Id = 1,
+                Title = "The Alchemist",
+                AuthorName = "Paulo Coehlo"
+            });
+
+            authorRepository.Authors.Add(new AuthorDTO
+            {
+                Id = 1,
+                Name = "Paulo Coehlo",
+                Birthdate = new DateOnly(1959, 11, 1)
+            });
+
+
+            int expectedBooks = 0;
+            int expectedAuthors = 0;
+            string searchString = "";
+
+            //act
+            SearchResult result = service.GetSearchResults(searchString);
+
+
+            //Assert
+            Assert.AreEqual(expectedBooks, result.Books.Count);
+            Assert.AreEqual(expectedAuthors, result.Authors.Count);
         }
     }
 
