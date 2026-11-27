@@ -1,0 +1,70 @@
+﻿@model Bookshelf.ViewModels.SearchResultsViewModel
+
+@{
+    ViewData["Title"] = "Search results";
+}
+
+<div class="bs-search-results">
+    <header class="bs-page-header">
+        <div>
+            <h1>Search results</h1>
+            <p>Find your next read or explore an author.</p>
+        </div>
+    </header>
+
+    @if (Model.Books.Count > 0)
+    {
+        <section class="bs-results-section" aria-labelledby="books-heading">
+            <div class="bs-results-heading">
+                <h2 id="books-heading">Books</h2>
+                <span class="bs-results-count">@Model.Books.Count</span>
+            </div>
+
+            <ul class="bs-results-list">
+                @foreach (var book in Model.Books)
+                {
+                    <li class="bs-result">
+                        <span class="bs-result-name">@book.Title</span>
+                        <span class="bs-result-detail">
+                            by @book.AuthorName
+                        </span>
+                    </li>
+                }
+            </ul>
+        </section>
+    }
+
+    @if (Model.Authors.Count > 0)
+    {
+        <section class="bs-results-section" aria-labelledby="authors-heading">
+            <div class="bs-results-heading">
+                <h2 id="authors-heading">Authors</h2>
+                <span class="bs-results-count">@Model.Authors.Count</span>
+            </div>
+
+            <ul class="bs-results-list">
+                @foreach (var author in Model.Authors)
+                {
+                    <li class="bs-result">
+                        <span class="bs-result-name">@author.Name</span>
+                        <span class="bs-result-detail">
+                            @if (author.Birthdate is DateOnly birthDate)
+                            {
+                                <span>Born </span>
+                                <time datetime="@birthDate.ToString("yyyy-MM-dd")">
+                                    @birthDate.ToString(
+                                        "dd MMM yyyy",
+                                        System.Globalization.CultureInfo.InvariantCulture)
+                                </time>
+                            }
+                            else
+                            {
+                                <span>Birth date unknown</span>
+                            }
+                        </span>
+                    </li>
+                }
+            </ul>
+        </section>
+    }
+</div>

@@ -1,53 +1,53 @@
-﻿<!DOCTYPE html>
+﻿@{
+    var currentPage = ViewContext.RouteData.Values["action"]?.ToString();
+}
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>@ViewData["Title"] - Bookshelf</title>
     <script type="importmap"></script>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/Bookshelf.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/bookshelf.css" asp-append-version="true" />
 </head>
-<body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">Bookshelf</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Admin" asp-action="AddBook">Add book</a>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </nav>
-    </header>
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
-    </div>
-
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - Bookshelf - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+<body class="bs-app">
+    <a class="bs-skip" href="#main-content">Skip to content</a>
+    <aside class="bs-sidebar" aria-label="Workspace navigation">
+        <a class="bs-brand" asp-controller="Bookshelf" asp-action="Dashboard">Bookshelf</a>
+        <p class="bs-tagline">A home for your reading</p>
+        <nav class="bs-nav" aria-label="Main navigation"><a class="bs-nav-link" asp-controller="Bookshelf" asp-action="Dashboard" aria-current="@(currentPage == "Dashboard" ? "page" : null)"><svg class="bs-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" /></svg>Dashboard</a><a class="bs-nav-link" asp-controller="Bookshelf" asp-action="MyBooks" aria-current="@(currentPage == "MyBooks" ? "page" : null)"><svg class="bs-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h14v18H4zM7 7h8M7 11h6" /></svg>My books</a><a class="bs-nav-link" asp-controller="Bookshelf" asp-action="Discover" aria-current="@(currentPage == "Discover" ? "page" : null)"><svg class="bs-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="m16 8-3 5-5 3 3-5z" /></svg>Discover</a><span class="bs-nav-link" aria-disabled="true"><svg class="bs-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="3" /><path d="M3 21v-3a6 6 0 0 1 12 0v3M16 4a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 4v3" /></svg>Community</span></nav>
+        <div class="bs-shelves">
+            <p class="bs-shelves-title">Your shelves</p>
+            <a class="bs-shelf-link" asp-controller="Bookshelf" asp-action="MyBooks" asp-route-shelf="tbr"><span>To be read</span><span>24</span></a>
+            <a class="bs-shelf-link" asp-controller="Bookshelf" asp-action="MyBooks" asp-route-shelf="reading"><span>Currently reading</span><span>2</span></a>
+            <a class="bs-shelf-link" asp-controller="Bookshelf" asp-action="MyBooks" asp-route-shelf="read"><span>Have read</span><span>18</span></a>
+            <a class="bs-shelf-link" asp-controller="Bookshelf" asp-action="MyBooks" asp-route-shelf="owned"><span>Books I own</span><span>32</span></a>
         </div>
-    </footer>
-    <script src="~/lib/jquery/dist/jquery.min.js"></script>
-    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="~/js/site.js" asp-append-version="true"></script>
+        <div class="bs-sidebar-bottom">
+            <div class="bs-quote"><strong>One more chapter.</strong><small>A little reading, every day.</small></div>
+            <div class="bs-profile"><span class="bs-avatar" aria-hidden="true">AM</span><div><strong>Alex Morgan</strong><small>Profile &amp; settings</small></div></div>
+        </div>
+    </aside>
+    <div class="bs-shell">
+        <header class="bs-topbar">
+            
+            <form asp-controller="Search" asp-action="Search" method="get">
+                <div class="bs-search bs-search-global">
+                    <svg class="bs-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="10" cy="10" r="6" />
+                        <path d="m15 15 5 5" />
+                    </svg>
+                    <label class="bs-sr-only" for="global-search">Search books, authors or readers</label>
+                    <input id="global-search" type="search" name="searchString" formmethod="get"
+                           placeholder="Search books, authors or readers" />
+                </div>
+            </form>
+            <div class="bs-top-actions"><button type="button" class="bs-icon-button" aria-label="Notifications"><svg class="bs-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17h14l-2-3V9a5 5 0 0 0-10 0v5zM10 21h4" /></svg></button><a class="bs-btn bs-btn-primary" asp-controller="Bookshelf" asp-action="LogBook"><span aria-hidden="true">＋</span> Log a book</a></div>
+        </header>
+        <main id="main-content" class="bs-main">@RenderBody()</main>
+    </div>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>
