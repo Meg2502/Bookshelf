@@ -1,8 +1,7 @@
 ﻿using BookshelfBL;
 using BookshelfBL.Models;
 using BookshelfBL.Services;
-using BookshelfDAL.Author;
-using BookshelfDAL.Book;
+using BookshelfDAL.DTO;
 using MySqlX.XDevAPI.Common;
 using System;
 using System.Collections.Generic;
@@ -20,6 +19,7 @@ namespace TestProject.UnitTest
         [DataRow("Paulo")]
         [DataRow("Coehlo")]
         public void EnterNameorTitle_Search_ShowResults(string searchString)
+      
         {
             //Arrange
             FakeSearchRepository repo = new FakeSearchRepository();
@@ -84,6 +84,7 @@ namespace TestProject.UnitTest
 
         }
 
+
         [TestMethod]
         public void NoSearchEntered_Search_NoResultsFound()
         {
@@ -107,6 +108,7 @@ namespace TestProject.UnitTest
                 Birthdate = new DateOnly(1959, 11, 1)
             });
 
+
             string searchString = "";
 
             //act
@@ -123,6 +125,7 @@ namespace TestProject.UnitTest
             {
                 StringAssert.Contains(author.Name.ToUpper(), searchString.ToUpper());
             }
+
         }
     }
 

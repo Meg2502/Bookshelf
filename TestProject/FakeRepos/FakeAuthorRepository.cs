@@ -3,7 +3,7 @@ using BookshelfDAL.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Text;
-using BookshelfDAL.Author;
+using BookshelfDAL.DTO;
 
 namespace TestProject.FakeRepos
 {

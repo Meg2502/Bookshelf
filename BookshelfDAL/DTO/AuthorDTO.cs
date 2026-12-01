@@ -3,17 +3,16 @@ using System.Collections.Generic;
 using System.Text;
 using BookshelfDAL.DTO;
 
-namespace BookshelfDAL.Author
+namespace BookshelfDAL.DTO;
+
+public class AuthorDTO
 {
-    public class AuthorDTO
-    {
-        public string Name { get;  set; }
-        public int Id { get;  set; }
+    public string Name { get;  set; }
+    public int Id { get;  set; }
 
-        public DateOnly Birthdate { get;  set; }
-        public string Gender { get; set; }
-        public string Biography { get;  set; }
-        public List <BookDTO> Books { get; set; } = new List<BookDTO>();
+    public DateOnly Birthdate { get;  set; }
+    public string Gender { get; set; }
+    public string Biography { get;  set; }
+    public List <BookDTO> Books { get; set; } = new List<BookDTO>();
 
-    }
 }
