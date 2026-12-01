@@ -1,4 +1,5 @@
 ﻿using BookshelfBL.Helpers.Mappers;
+using BookshelfBL.Models;
 using BookshelfDAL;
 using BookshelfDAL.Author;
 using BookshelfDAL.Book;
@@ -8,7 +9,7 @@ using System.Collections.Generic;
 using System.Text;
 
 
-namespace BookshelfBL.Models
+namespace BookshelfBL.Services
 {
     public class BookService
     {
@@ -67,10 +68,10 @@ namespace BookshelfBL.Models
             //todo not this iteration
         }
 
-        public List<BookModel> GetAllBooksForSearch()
-        {
-            List<BookDTO> dtos = new BookRepo().GetBooksForList();
-            return BookMapper.MapToBusinessList(dtos);
-        }
+        //public List<BookModel> GetAllBooksForSearch()
+        //{
+        //    List<BookDTO> dtos = new BookRepo().GetBooksForList();
+        //    return BookMapper.MapToBusinessList(dtos);
+        //}
     }
 }

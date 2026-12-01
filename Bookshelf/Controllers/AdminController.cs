@@ -2,6 +2,7 @@
 using Bookshelf.ViewModels;
 using BookshelfBL;
 using BookshelfBL.Models;
+using BookshelfBL.Services;
 using Google.Protobuf;
 using Microsoft.AspNetCore.Mvc;
 using System.Xml.Linq;

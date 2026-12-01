@@ -1,5 +1,7 @@
 ﻿using BookshelfBL;
 using BookshelfBL.Models;
+using BookshelfBL.Services;
+using BookshelfDAL.Author;
 using BookshelfDAL.Book;
 using System;
 using System.Collections.Generic;
@@ -10,22 +12,115 @@ namespace TestProject.UnitTest
 {
     public class SearchBookTest
     {
-        [TestMethod]
-        public void EnterNameorTitle_Search_ShowResults()
+        [DataTestMethod]
+        [DataRow("The alchemist")]
+        [DataRow("Alchemist")]
+        [DataRow("Paulo")]
+        [DataRow("Coehlo")]
+        public void EnterNameorTitle_Search_ShowResults(string searchString)
         {
             //Arrange
-            FakeBookRepository bookrepository = new FakeBookRepository();
-            BookService service = new BookService(bookrepository);
-            FakeAuthorRepository authorRepository = new FakeAuthorRepository();
-         //   AuthorService authorservice = new AuthorService(authorservice);
+            FakeSearchRepository repo = new FakeSearchRepository();
+            SearchService service = new SearchService(repo);
 
-            //
+            repo.Books.Add(new BookDTO
+            {
+                Id = 1,
+                Title = "The Alchemist",
+                AuthorName = "Paulo Coehlo"
+            });
+
+            repo.Authors.Add(new AuthorDTO
+            {
+                Id = 1,
+                Name = "Paulo Coehlo",
+                Birthdate = new DateOnly(1959, 11, 1)
+            });
+
+            //act
+            SearchResult result = service.GetSearchResults(searchString);
+
+
+            //Assert
+            foreach (BookSearchModel book in result.Books)
+            { 
+                StringAssert.Contains(book.Title.ToUpper(), searchString.ToUpper());
+            }
+
+            foreach (AuthorSearchModel author in result.Authors)
+            {
+                StringAssert.Contains(author.Name.ToUpper(), searchString.ToUpper());
+            }
+            
+        }
+
+        [DataTestMethod]
+        [DataRow("The alchemist")]
+        [DataRow("Alchemist")]
+        [DataRow("Paulo")]
+        [DataRow("Coehlo")]
+        public void EnterNameorTitle_Search_NoResultsFound(string searchString)
+        {
+            //Arrange
+            FakeSearchRepository repo = new FakeSearchRepository();
+            SearchService service = new SearchService(repo);
+
+            //act
+            SearchResult result = service.GetSearchResults(searchString);
+
+
+            //Assert
+            foreach (BookSearchModel book in result.Books)
+            {
+                StringAssert.Contains(book.Title.ToUpper(), searchString.ToUpper());
+            }
+
+            foreach (AuthorSearchModel author in result.Authors)
+            {
+                StringAssert.Contains(author.Name.ToUpper(), searchString.ToUpper());
+            }
+
         }
 
         [TestMethod]
-        public void EnterNameorTitle_Search_NoResultsFound()
+        public void NoSearchEntered_Search_NoResultsFound()
         {
+            //Arrange
+            FakeSearchRepository repo = new FakeSearchRepository();
+            FakeAuthorRepository authorRepository = new FakeAuthorRepository();
+            FakeBookRepository bookRepository = new FakeBookRepository();
+            SearchService service = new SearchService(repo);
 
+            bookRepository.Books.Add(new BookDTO
+            {
+                Id = 1,
+                Title = "The Alchemist",
+                AuthorName = "Paulo Coehlo"
+            });
+
+            authorRepository.Authors.Add(new AuthorDTO
+            {
+                Id = 1,
+                Name = "Paulo Coehlo",
+                Birthdate = new DateOnly(1959, 11, 1)
+            });
+
+            string searchString = "";
+
+            //act
+            SearchResult result = service.GetSearchResults(searchString);
+
+
+            //Assert
+            foreach (BookSearchModel book in result.Books)
+            {
+                StringAssert.Contains(book.Title.ToUpper(), searchString.ToUpper());
+            }
+
+            foreach (AuthorSearchModel author in result.Authors)
+            {
+                StringAssert.Contains(author.Name.ToUpper(), searchString.ToUpper());
+            }
         }
     }
 

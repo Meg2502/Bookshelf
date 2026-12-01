@@ -10,7 +10,7 @@ namespace BookshelfBL.Models
         public List<AuthorSearchModel> Authors { get; set; } = new List<AuthorSearchModel>();
     }
 
-    public class BookSearchModel
+    public class BookSearchModel 
     {
         public int Id { get; private set; }
         public string Title { get; private set; }

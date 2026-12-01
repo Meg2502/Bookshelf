@@ -2,6 +2,7 @@
 using Bookshelf.ViewModels;
 using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
+using BookshelfBL.Services;
 
 namespace Bookshelf.Controllers
 {
@@ -16,17 +17,17 @@ namespace Bookshelf.Controllers
         }
 
 
-        [HttpGet]
-        public IActionResult Index()
-        {
-            List<AuthorModel> authorsforlist = _authorService.GetAuthorsDD();
-            List<BookModel> booksforlist = _bookService.GetAllBooksForSearch();
+        //[HttpGet]
+        //public IActionResult Index()
+        //{
+        //    List<AuthorModel> authorsforlist = _authorService.GetAuthorsDD();
+        //    List<BookModel> booksforlist = _bookService.GetAllBooksForSearch();
 
-            if (authorsforlist == null || booksforlist == null)
-            {
-               // return (ErrorMessage: "Sorry, no books or authors found yet." ); //fix
-            }
-            return View();
-        }
+        //    if (authorsforlist == null || booksforlist == null)
+        //    {
+        //       // return (ErrorMessage: "Sorry, no books or authors found yet." ); //fix
+        //    }
+        //    return View();
+        //}
     }
 }

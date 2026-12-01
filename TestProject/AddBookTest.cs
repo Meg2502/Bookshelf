@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Text;
 using BookshelfDAL.Book;
 using TestProject.FakeRepos;
+using BookshelfBL.Services;
 
 namespace TestProject
 {
