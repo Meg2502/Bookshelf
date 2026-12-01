@@ -27,3 +27,15 @@ namespace TestProject.FakeRepos
     }
 }
 
+/// <summary>
+/// Replaces the real BookRepo during unit tests.
+/// Stores books in memory so tests do not connect to or change the database.
+/// 
+/// Both BookRepo and FakeBookRepository implement IBookRepo.
+/// This interface defines the methods BookService needs, such as Add
+/// and BookExists. BookService depends on IBookRepo, allowing us to pass
+/// the real repository in the application and the fake repository in tests.
+///
+/// The interface lets the fake replace the real repository without inheriting
+/// from BookRepo or executing its database code.
+/// </summary>
