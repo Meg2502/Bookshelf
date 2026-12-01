@@ -3,12 +3,21 @@ using System.Collections.Generic;
 using System.Data;
 using System.Text;
 using BookshelfBL.Models;
+using BookshelfDAL.DTO;
+using BookshelfDAL.Interfaces;
 using Google.Protobuf.WellKnownTypes;
 
 namespace BookshelfBL.Services
 {
     public class ReviewService
     {
+        private readonly IReviewRepo _reviewRepository;
+
+        public ReviewService(IReviewRepo reviewrepo)
+        {
+            _reviewRepository = reviewrepo;
+        }
+
         public void RatingCheck (int rating)
         {
             if (rating < 0 || rating > 5)
@@ -38,8 +47,22 @@ namespace BookshelfBL.Services
             RatingCheck(review.WritingRating);
             RatingCheck(review.OriginalityRating);
 
-            //int overallrating = review.GetOverallRating(review.StoryRating, review.CharacterRating, review.WritingRating, review.OriginalityRating);
-            //ToDo create DTO?
+            ReviewDTO dto = new ReviewDTO()
+            {
+                UserId = review.UserId,
+                BookId = review.BookId,
+                StoryRating = review.StoryRating,
+                CharacterRating = review.CharacterRating,
+                WritingRating = review.WritingRating,
+                OriginalityRating = review.OriginalityRating,
+                Spoiler = review.Spoiler,
+                Visibility = review.Visibility,
+                WrittenReview = review.WrittenReview,
+                OverallRating = review.OverallRating,
+            };
+
+            _reviewRepository.AddReview(dto);
+
         }
     }
 }

@@ -17,6 +17,7 @@ namespace BookshelfBL.Models
         public string WrittenReview { get; private set; } = string.Empty;
         public bool Spoiler { get; private set; }
         public int Visibility { get; private set; }
+        public DateTime Date { get; set; }
 
         private int GetOverallRating(int storyrating, int characterrating, int writingrating, int originalityrating)
         {
@@ -25,7 +26,7 @@ namespace BookshelfBL.Models
         }
 
         public ReviewModel(int userId, int bookId, int storyR, int characterR, int writingR,
-                            int originalityR, bool spoiler, int visibility)
+                            int originalityR,  bool spoiler, int visibility, string writtenreview = "")
         {
             UserId = userId;
             BookId = bookId;
@@ -35,14 +36,10 @@ namespace BookshelfBL.Models
             OriginalityRating = originalityR;
             Spoiler = spoiler;
             Visibility = visibility;
-            GetOverallRating(storyR, characterR, writingR, originalityR);
+            Date = DateTime.UtcNow;
+            WrittenReview = writtenreview;
+            OverallRating = GetOverallRating(storyR, characterR, writingR, originalityR);
         }
 
-        ReviewModel(int userId, int bookId, int storyR, int characterR, int writingR,
-            int originalityR, string writtenR, bool spoiler, int visibility) :
-            this(userId, bookId, storyR, characterR, writingR, originalityR, spoiler, visibility)
-        {
-            WrittenReview = writtenR;
-        }
     }
 }

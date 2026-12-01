@@ -29,6 +29,7 @@ namespace BookshelfBL.Models
         public int Id { get; private set; }
         public string Name { get; private set; }
         public DateOnly Birthdate { get; private set; }
+
         public AuthorSearchModel(int id, string name, DateOnly birthdate)
         {
             Id = id;
