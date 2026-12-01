@@ -1,4 +1,5 @@
 ﻿using BookshelfBL.Helpers.Mappers;
+using BookshelfBL.Models;
 using BookshelfDAL.Author;
 using BookshelfDAL.Book;
 using BookshelfDAL.Interfaces;
@@ -6,7 +7,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace BookshelfBL.Models
+namespace BookshelfBL.Services
 {
     public class AuthorService
     {

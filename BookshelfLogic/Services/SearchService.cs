@@ -2,11 +2,12 @@
 using System.Collections.Generic;
 using System.Text;
 using BookshelfDAL;
-using BookshelfDAL.Book;
 using BookshelfDAL.Interfaces;
 using BookshelfDAL.Author;
+using BookshelfBL.Models;
+using BookshelfDAL.DTO;
 
-namespace BookshelfBL.Models
+namespace BookshelfBL.Services
 {
     public class SearchService
     {

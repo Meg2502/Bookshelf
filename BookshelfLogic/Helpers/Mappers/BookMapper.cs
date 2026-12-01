@@ -1,6 +1,6 @@
 ﻿using BookshelfBL.Models;
 using BookshelfDAL.Author;
-using BookshelfDAL.Book;
+using BookshelfDAL.DTO;
 using Microsoft.Extensions.Options;
 using System;
 using System.Collections.Generic;

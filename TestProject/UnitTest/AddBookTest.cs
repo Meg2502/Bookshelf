@@ -3,8 +3,9 @@ using BookshelfBL.Models;
 using System;
 using System.Collections.Generic;
 using System.Text;
-using BookshelfDAL.Book;
 using TestProject.FakeRepos;
+using BookshelfBL.Services;
+using BookshelfDAL.DTO;
 
 namespace TestProject.UnitTest
 {

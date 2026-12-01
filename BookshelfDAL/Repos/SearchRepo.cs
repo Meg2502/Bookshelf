@@ -1,5 +1,5 @@
 ﻿using BookshelfDAL.Author;
-using BookshelfDAL.Book;
+using BookshelfDAL.DTO;
 using BookshelfDAL.Interfaces;
 using Microsoft.Data.SqlClient;
 using System;
@@ -7,7 +7,7 @@ using System.Collections.Generic;
 using System.Reflection.PortableExecutable;
 using System.Text;
 
-namespace BookshelfDAL
+namespace BookshelfDAL.Repos
 {
     public class SearchRepo : ISearchRepo
     {
