@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
-using BookshelfDAL.Book;
+using BookshelfDAL.DTO;
 
 namespace BookshelfDAL.Author
 {

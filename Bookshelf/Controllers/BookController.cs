@@ -10,13 +10,13 @@ using System.Xml.Linq;
 
 namespace Bookshelf.Controllers
 {
-    public class AdminController : Controller
+    public class BookController : Controller
     {
         private readonly AuthorService _authorService = new AuthorService();
         //private readonly AuthorService _authorService; 
         private readonly BookService _bookService;
 
-        public AdminController(BookService bookService)
+        public BookController(BookService bookService)
             //, AuthorService authorservice)
         {
             _bookService = bookService;

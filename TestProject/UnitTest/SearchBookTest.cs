@@ -3,6 +3,7 @@ using BookshelfBL.Models;
 using BookshelfBL.Services;
 using BookshelfDAL.Author;
 using BookshelfDAL.Book;
+using MySqlX.XDevAPI.Common;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -10,6 +11,7 @@ using TestProject.FakeRepos;
 
 namespace TestProject.UnitTest
 {
+    [TestClass]
     public class SearchBookTest
     {
         [DataTestMethod]

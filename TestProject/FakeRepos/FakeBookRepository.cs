@@ -1,4 +1,4 @@
-﻿using BookshelfDAL.Book;
+﻿using BookshelfDAL.DTO;
 using BookshelfDAL.Interfaces;
 using System.Collections.Generic;
 using System.Linq;

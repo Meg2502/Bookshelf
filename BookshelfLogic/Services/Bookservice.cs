@@ -3,6 +3,7 @@ using BookshelfBL.Models;
 using BookshelfDAL;
 using BookshelfDAL.Author;
 using BookshelfDAL.Book;
+using BookshelfDAL.DTO;
 using BookshelfDAL.Interfaces;
 using System;
 using System.Collections.Generic;

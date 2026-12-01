@@ -4,7 +4,7 @@ using System.ComponentModel.DataAnnotations;
 using System.Text;
 using BookshelfDAL.Author;
 
-namespace BookshelfDAL.Book
+namespace BookshelfDAL.DTO
 {
     public class BookDTO
     {
