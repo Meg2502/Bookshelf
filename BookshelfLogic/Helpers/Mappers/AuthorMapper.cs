@@ -2,8 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using BookshelfDAL.Author;
-using BookshelfDAL.Book;
+using BookshelfDAL.DTO;
 using BookshelfBL.Models;
 
 

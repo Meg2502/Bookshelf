@@ -1,0 +1,56 @@
+﻿@model Bookshelf.ViewModels.CreateReviewViewModel
+@{
+    ViewData["Title"] = "Create";
+}
+
+<form method="post">
+    <div asp-validation-summary="All"></div>
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div>
+        <label asp-for="StoryRating"> Story </label>
+        <input asp-for="StoryRating" />
+        <span asp-validation-for="StoryRating"></span>
+    </div>
+
+    <div>
+        <label asp-for="CharacterRating"> Characters </label>
+        <input asp-for="CharacterRating" />
+        <span asp-validation-for="CharacterRating"></span>
+    </div>
+    
+    <div>
+        <label asp-for="WritingRating"> Writing style </label>
+        <input asp-for="WritingRating" />
+        <span asp-validation-for="WritingRating"></span>
+    </div>
+
+    <div> 
+        <label> Overall rating is the average of your aspect ratings.</label>
+    </div>
+    
+    <div>
+        <label asp-for="WrittenReview">Written review (optional) </label>
+        <textarea input asp-for="WrittenReview"  id="WrittenReview" rows="3">What did you think of the book? You can also leave this area blank. </textarea>
+    </div>
+
+    <div>
+        <input type="checkbox" name="spoilers" value="Spoilers"/>
+        <label>Spoilers</label>
+    </div>
+
+    <div>
+        <label>Who can see your rating and review?</label>
+        <input type="checkbox" name="onlyme" value="1" />
+        <label>Only me</label>
+        <input type="checkbox" name="Friends" value="2" />
+        <label>Friends</label>
+        <input type="checkbox" name="Everyone" value="3" />
+        <label>Everyone</label>
+    </div>
+
+    <div>
+        <button type="reset">Cancel</button>
+        <button type="submit">Save raing & review</button>
+    </div>
+</form>

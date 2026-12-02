@@ -1,22 +1,23 @@
 ﻿using BookshelfBL.Helpers.Mappers;
 using BookshelfBL.Models;
-using BookshelfDAL.Author;
-using BookshelfDAL.Book;
+using BookshelfDAL.DTO;
+using BookshelfDAL.Repos;
 using BookshelfDAL.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Text;
+using BookshelfDAL.Author;
 
 namespace BookshelfBL.Services
 {
     public class AuthorService
     {
         //readonly = repository word 1x ingesteld, zo gaat de service geen andere gebruiken
-        //private readonly IAuthorRepo _authorRepository;
-        //public AuthorService(IAuthorRepo authorrepo)
-        //{
-        //    _authorRepository = authorrepo;
-        //}
+        private readonly IAuthorRepo _authorRepository;
+        public AuthorService(IAuthorRepo authorrepo)
+        {
+            _authorRepository = authorrepo;
+        }
 
         public AuthorService() { }
 

@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Reflection.PortableExecutable;
 using System.Security.Cryptography.X509Certificates;
 using System.Text;
+using BookshelfDAL.DTO;
 
 namespace BookshelfDAL.Author
 {
