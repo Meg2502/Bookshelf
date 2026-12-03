@@ -1,5 +1,4 @@
-﻿using BookshelfDAL;
-using BookshelfDAL.Author;
+using BookshelfDAL;
 using BookshelfDAL.DTO;
 using BookshelfDAL.Interfaces;
 using Microsoft.Data.SqlClient;
@@ -12,14 +11,13 @@ namespace BookshelfDAL.Book
 {
     public class BookRepo : IBookRepo
     {
-        AuthorRepo _authorRepo = new AuthorRepo();
-        public BookRepo() 
+        private readonly IAuthorRepo _authorRepo;
+        public BookRepo(IAuthorRepo authorrepo)
         {
-
+            _authorRepo = authorrepo;
         }
 
        
-
         public void Add(BookDTO dto)
         {
             using (SqlConnection connection = new SqlConnection(DBConnection.DBConnectionString))

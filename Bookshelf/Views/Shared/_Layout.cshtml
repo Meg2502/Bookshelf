@@ -44,7 +44,7 @@
                            placeholder="Search books, authors or readers" />
                 </div>
             </form>
-            <div class="bs-top-actions"><button type="button" class="bs-icon-button" aria-label="Notifications"><svg class="bs-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17h14l-2-3V9a5 5 0 0 0-10 0v5zM10 21h4" /></svg></button><a class="bs-btn bs-btn-primary" asp-controller="Bookshelf" asp-action="LogBook"><span aria-hidden="true">＋</span> Log a book</a></div>
+            <div class="bs-top-actions"><button type="button" class="bs-icon-button" aria-label="Notifications"><svg class="bs-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17h14l-2-3V9a5 5 0 0 0-10 0v5zM10 21h4" /></svg></button><a class="bs-btn bs-btn-primary" asp-controller="Search" asp-action="SearchBooksToLog"><span aria-hidden="true">＋</span> Log a book</a></div>
         </header>
         <main id="main-content" class="bs-main">@RenderBody()</main>
     </div>

@@ -37,6 +37,28 @@ namespace Bookshelf.Controllers
             return View(viewModel);
         }
 
+        [HttpGet]
+        public IActionResult SearchBooksToLog(string? booksearch)
+        {
+
+            if (String.IsNullOrWhiteSpace(booksearch))
+            {
+
+                return View(new LogBookResultsViewModel());
+            }
+
+            List<BookSearchModel> bookresults = _searchservice.SearchBooksToLog(booksearch); //hier krijg je Businessmodel terug
+
+            LogBookResultsViewModel viewModel = new LogBookResultsViewModel //maak er een viewmodel van
+            {
+                SearchString = booksearch,
+                Books = bookresults,
+                
+            };
+
+            return View(viewModel);
+        }
+
 
 
 

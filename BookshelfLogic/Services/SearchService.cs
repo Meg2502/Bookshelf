@@ -1,11 +1,11 @@
-﻿using System;
+﻿using BookshelfBL.Models;
+using BookshelfDAL;
+using BookshelfDAL.DTO;
+using BookshelfDAL.Interfaces;
+using MySqlX.XDevAPI.Common;
+using System;
 using System.Collections.Generic;
 using System.Text;
-using BookshelfDAL;
-using BookshelfDAL.Interfaces;
-using BookshelfDAL.Author;
-using BookshelfBL.Models;
-using BookshelfDAL.DTO;
 
 namespace BookshelfBL.Services
 {
@@ -31,6 +31,17 @@ namespace BookshelfBL.Services
             }
 
             return results;
+        }
+
+        public List<BookSearchModel> SearchBooksToLog(string booksearch)
+        {
+            List<BookSearchModel> bookresults = new List<BookSearchModel>();
+
+            foreach (BookDTO dto in _repo.GetBookSearchResults(booksearch))
+            {
+                bookresults.Add(new BookSearchModel(dto.Id, dto.Title, dto.AuthorName));
+            }
+            return bookresults;
         }
     }
 }

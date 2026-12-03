@@ -12,7 +12,7 @@ namespace Bookshelf.Controllers
 {
     public class BookController : Controller
     {
-        private readonly AuthorService _authorService = new AuthorService();
+        private readonly AuthorService _authorService = new AuthorService(); //Bad example, create an object of the authorservice class
         //private readonly AuthorService _authorService; 
         private readonly BookService _bookService;
 
@@ -30,8 +30,10 @@ namespace Bookshelf.Controllers
 
         public IActionResult AllBooks()
         {
-            return View(new AllBooksViewModel());
+            return View();
         }
+
+      
 
         [HttpGet]
         public IActionResult AddBook()
@@ -45,7 +47,7 @@ namespace Bookshelf.Controllers
             
      
 
-            return View(model);
+            return View();
         }
 
 
@@ -55,7 +57,7 @@ namespace Bookshelf.Controllers
         {
             if (!ModelState.IsValid)
             {
-                Book.ExistingAuthors = _authorService.GetAuthorsDD();
+                Book.ExistingAuthors = _authorService.GetAuthorsDD();   //elke keer als t niet lukt doet ie de lijst met auteurs weer in de dropdown laden
                 return View(Book);
             }
 

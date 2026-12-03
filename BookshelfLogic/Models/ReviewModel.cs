@@ -13,15 +13,15 @@ namespace BookshelfBL.Models
         public int CharacterRating { get; private set; }
         public int WritingRating { get; private set; }
         public int OriginalityRating { get; private set; }
-        public int OverallRating { get; private set; }
+        public decimal OverallRating { get; private set; }
         public string WrittenReview { get; private set; } = string.Empty;
         public bool Spoiler { get; private set; }
         public int Visibility { get; private set; }
         public DateTime Date { get; set; }
 
-        private int GetOverallRating(int storyrating, int characterrating, int writingrating, int originalityrating)
+        private decimal GetOverallRating(int storyrating, int characterrating, int writingrating, int originalityrating)
         {
-            OverallRating = (storyrating + characterrating + writingrating + originalityrating) / 4;
+            decimal OverallRating = (storyrating + characterrating + writingrating + originalityrating) / 4;
             return OverallRating;
         }
 

@@ -11,8 +11,11 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllersWithViews();
 builder.Services.AddScoped<IBookRepo, BookRepo>();
 builder.Services.AddScoped<ISearchRepo, SearchRepo>();
+builder.Services.AddScoped<IReviewRepo, ReviewRepo>();
+builder.Services.AddScoped<IAuthorRepo, AuthorRepo>();
 builder.Services.AddScoped<SearchService>();
 builder.Services.AddScoped<BookService>();
+builder.Services.AddScoped<ReviewService>();
 
 var app = builder.Build();
 

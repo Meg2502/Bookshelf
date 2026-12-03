@@ -1,15 +1,16 @@
-﻿using BookshelfDAL.Book;
+using BookshelfDAL.Book;
+using BookshelfDAL.DTO;
+using BookshelfDAL.Interfaces;
 using Microsoft.Data.SqlClient;
 using System;
 using System.Collections.Generic;
 using System.Reflection.PortableExecutable;
 using System.Security.Cryptography.X509Certificates;
 using System.Text;
-using BookshelfDAL.DTO;
 
-namespace BookshelfDAL.Author
+namespace BookshelfDAL.Repos
 {
-    public class AuthorRepo
+    public class AuthorRepo : IAuthorRepo
     {
         public void Add(AuthorDTO dto)
         {
@@ -68,7 +69,7 @@ namespace BookshelfDAL.Author
         }
 
         public List<AuthorDTO> GetAuthorsDD()
-        {   
+        {
             using (SqlConnection connection = new SqlConnection(DBConnection.DBConnectionString))
             {
                 connection.Open();
@@ -135,6 +136,5 @@ namespace BookshelfDAL.Author
         }
     }
 }
-
 
 

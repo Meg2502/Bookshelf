@@ -1,7 +1,6 @@
-﻿using BookshelfBL.Helpers.Mappers;
+using BookshelfBL.Helpers.Mappers;
 using BookshelfBL.Models;
 using BookshelfDAL;
-using BookshelfDAL.Author;
 using BookshelfDAL.Book;
 using BookshelfDAL.DTO;
 using BookshelfDAL.Interfaces;
@@ -67,6 +66,11 @@ namespace BookshelfBL.Services
         public void UpdateBook(BookModel book)
         {
             //todo not this iteration
+        }
+
+        public void GetBookReviews(BookModel book)
+        {
+
         }
 
         //public List<BookModel> GetAllBooksForSearch()

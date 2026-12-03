@@ -1,27 +1,37 @@
-﻿using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Bookshelf.ViewModels;
+using BookshelfBL.Models;
+using BookshelfBL.Services;
+using BookshelfDAL.Interfaces;
 
 namespace Bookshelf.Controllers
 {
     public class ReviewController : Controller
     {
+        private readonly ReviewService _reviewservice;
+
+        public ReviewController(ReviewService reviewservice)
+        {
+            _reviewservice = reviewservice;
+        }
+
         // GET: ReviewController
+        //TODO: List of reviews for one user
         public ActionResult Index()
         {
             return View();
         }
 
-        // GET: ReviewController/Details/5
-        public ActionResult Details(int id)
-        {
-            return View();
-        }
 
         // GET: ReviewController/Create
-        public ActionResult AddReview()
+        public ActionResult AddReview(int bookid)
         {
-            return View();
+            CreateReviewViewModel viewModel = new CreateReviewViewModel();
+            viewModel.BookId = bookid;
+
+            //todo get userid
+            return View(viewModel);
         }
 
         // POST: ReviewController/Create
@@ -29,13 +39,25 @@ namespace Bookshelf.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult AddReview(CreateReviewViewModel review)
         {
+            review.UserId = 1;
+
+
+            if (!ModelState.IsValid)
+            {
+                return View(review);
+            }
+
+            ReviewModel newreview = new ReviewModel(review.UserId, review.BookId, review.StoryRating, review.CharacterRating,
+                review.WritingRating, review.OriginalityRating, review.Spoiler, review.Visibility, review.WrittenReview);
             try
             {
-                return RedirectToAction(nameof(Index));
+                _reviewservice.CreateReview(newreview);
+                return RedirectToAction(nameof(newreview));
             }
-            catch
+            catch (InvalidOperationException exception)
             {
-                return View();
+                ModelState.AddModelError(string.Empty, exception.Message);
+                return View(review);
             }
         }
 

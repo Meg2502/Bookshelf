@@ -12,7 +12,7 @@ namespace BookshelfDAL.DTO
         public int CharacterRating { get; set; }
         public int WritingRating { get;  set; }
         public int OriginalityRating { get;  set; }
-        public int OverallRating { get;  set; }
+        public decimal OverallRating { get;  set; }
         public string WrittenReview { get;  set; } = string.Empty;
         public bool Spoiler { get;  set; }
         public int Visibility { get;  set; }

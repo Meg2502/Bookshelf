@@ -1,0 +1,87 @@
+﻿@model Bookshelf.ViewModels.LogBookResultsViewModel
+
+@{
+    ViewData["Title"] = "Log a book";
+}
+
+<div class="bs-search-results bs-log-book">
+    <header class="bs-page-header">
+        <div>
+            <h1>Log a book</h1>
+            <p>Find a book to track your reading or leave a review.</p>
+        </div>
+    </header>
+
+    <form asp-controller="Search"
+          asp-action="SearchBooksToLog"
+          method="get"
+          class="bs-card bs-log-search">
+
+        <div class="bs-field">
+            <label for="booksearch">Book title</label>
+
+            <div class="bs-log-search-controls">
+                <input id="booksearch"
+                       name="booksearch"
+                       type="search"
+                       value="@Model.SearchString"
+                       placeholder="Search for a book title…"
+                       class="bs-input"
+                       required />
+
+                <button type="submit" class="bs-btn bs-btn-primary">
+                    Search
+                </button>
+            </div>
+        </div>
+    </form>
+
+    @if (Model.Books.Count > 0)
+    {
+        <section class="bs-results-section" aria-labelledby="books-heading">
+            <div class="bs-results-heading">
+                <h2 id="books-heading">Books</h2>
+                <span class="bs-results-count">@Model.Books.Count</span>
+            </div>
+
+            <ul class="bs-results-list">
+                @foreach (var book in Model.Books)
+                {
+                    <li class="bs-result bs-log-result">
+                        <span class="bs-result-name">@book.Title</span>
+
+                        <span class="bs-result-detail">
+                            by @book.AuthorName
+                        </span>
+
+                        <a class="bs-btn bs-btn-primary bs-log-button"
+                           asp-controller="Review"
+                           asp-action="AddReview"
+                           asp-route-bookId="@book.Id"
+                           aria-label="@($"Log {book.Title}")">
+                            Log book
+                        </a>
+                    </li>
+                }
+            </ul>
+        </section>
+    }
+    else if (!string.IsNullOrWhiteSpace(Model.SearchString))
+    {
+        <section class="bs-card bs-log-message"
+                 aria-labelledby="no-results-heading">
+            <h2 id="no-results-heading">No books found this time.</h2>
+            <p>
+                We couldn’t find a book matching
+                <strong>“@Model.SearchString”</strong>.
+                Check the spelling or try a shorter title.
+            </p>
+        </section>
+    }
+    else
+    {
+        <p class="bs-muted bs-log-hint">
+            Start by entering a book title above.
+        </p>
+    }
+</div>

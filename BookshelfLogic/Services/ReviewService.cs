@@ -18,7 +18,7 @@ namespace BookshelfBL.Services
             _reviewRepository = reviewrepo;
         }
 
-        public void RatingCheck (int rating)
+        private void RatingCheck (int rating)
         {
             if (rating < 0 || rating > 5)
             {
@@ -30,14 +30,20 @@ namespace BookshelfBL.Services
                 throw new InvalidOperationException("Rating cannot be empty");
             }
         }
+
         public void CreateReview(ReviewModel review)
         {
+            if (_reviewRepository.ReviewExists(review.BookId, review.UserId))
+            {
+                throw new InvalidOperationException("You can only write one review per book");
+            }
+
             if (review.UserId < 0)
             {
                 throw new InvalidOperationException("Review needs to be coupled to a user");
             }
 
-            if (review.BookId > 0)
+            if (review.BookId < 0)
             {
                 throw new InvalidOperationException("Review needs to be coupled to a book");
             }
@@ -59,10 +65,17 @@ namespace BookshelfBL.Services
                 Visibility = review.Visibility,
                 WrittenReview = review.WrittenReview,
                 OverallRating = review.OverallRating,
+                Date = review.Date
             };
 
             _reviewRepository.AddReview(dto);
 
         }
+
+        //public List<ReviewModel> GetReviews(int id)
+        //{
+
+        //}
+
     }
 }

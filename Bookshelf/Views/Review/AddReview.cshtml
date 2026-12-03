@@ -1,56 +1,70 @@
-﻿@model Bookshelf.ViewModels.CreateReviewViewModel
+@model Bookshelf.ViewModels.CreateReviewViewModel
+
 @{
     ViewData["Title"] = "Create";
 }
 
 <form method="post">
-    <div asp-validation-summary="All"></div>
-    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div asp-validation-summary="All" class="text-danger"></div>
 
     <div>
-        <label asp-for="StoryRating"> Story </label>
-        <input asp-for="StoryRating" />
+        <label asp-for="StoryRating">Story</label>
+        <input asp-for="StoryRating" type="range" min="1" max="5" />
         <span asp-validation-for="StoryRating"></span>
     </div>
 
     <div>
-        <label asp-for="CharacterRating"> Characters </label>
-        <input asp-for="CharacterRating" />
+        <label asp-for="CharacterRating">Characters</label>
+        <input asp-for="CharacterRating" type="range" min="1" max="5" />
         <span asp-validation-for="CharacterRating"></span>
     </div>
-    
+
     <div>
-        <label asp-for="WritingRating"> Writing style </label>
-        <input asp-for="WritingRating" />
+        <label asp-for="WritingRating">Writing style</label>
+        <input asp-for="WritingRating" type="range" min="1" max="5" />
         <span asp-validation-for="WritingRating"></span>
     </div>
 
-    <div> 
-        <label> Overall rating is the average of your aspect ratings.</label>
-    </div>
-    
     <div>
-        <label asp-for="WrittenReview">Written review (optional) </label>
-        <textarea input asp-for="WrittenReview"  id="WrittenReview" rows="3">What did you think of the book? You can also leave this area blank. </textarea>
+        <label asp-for="OriginalityRating">Originality</label>
+        <input asp-for="OriginalityRating" type="range" min="1" max="5" />
+        <span asp-validation-for="OriginalityRating"></span>
     </div>
 
     <div>
-        <input type="checkbox" name="spoilers" value="Spoilers"/>
-        <label>Spoilers</label>
+        <p>Overall rating is the average of your aspect ratings.</p>
     </div>
 
     <div>
-        <label>Who can see your rating and review?</label>
-        <input type="checkbox" name="onlyme" value="1" />
-        <label>Only me</label>
-        <input type="checkbox" name="Friends" value="2" />
-        <label>Friends</label>
-        <input type="checkbox" name="Everyone" value="3" />
-        <label>Everyone</label>
+        <label asp-for="WrittenReview">Written review (optional)</label>
+        <textarea asp-for="WrittenReview"
+                  rows="3"
+                  placeholder="What did you think of the book? You can also leave this area blank."></textarea>
+        <span asp-validation-for="WrittenReview"></span>
     </div>
+
+    <div>
+        <input asp-for="Spoiler" type="checkbox" />
+        <label asp-for="Spoiler">Spoilers</label>
+    </div>
+
+    <fieldset>
+        <legend>Who can see your rating and review?</legend>
+
+        <input asp-for="Visibility" type="radio" id="visibility-private" value="1" />
+        <label for="visibility-private">Only me</label>
+
+        <input asp-for="Visibility" type="radio" id="visibility-friends" value="2" />
+        <label for="visibility-friends">Friends</label>
+
+        <input asp-for="Visibility" type="radio" id="visibility-everyone" value="3" />
+        <label for="visibility-everyone">Everyone</label>
+
+        <span asp-validation-for="Visibility"></span>
+    </fieldset>
 
     <div>
         <button type="reset">Cancel</button>
-        <button type="submit">Save raing & review</button>
+        <button type="submit">Save rating &amp; review</button>
     </div>
 </form>
