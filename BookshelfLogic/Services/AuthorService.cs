@@ -18,9 +18,6 @@ namespace BookshelfBL.Services
             _authorRepository = authorrepo;
         }
 
-        public AuthorService() { }
-
-       
 
         //Hier maak je een lijst van al je bestaande auteurs, via je mapper die alles van dtos heeft omgezet naar authormodels
         public List<AuthorModel> GetAllAuthors()

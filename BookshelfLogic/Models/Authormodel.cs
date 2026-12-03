@@ -18,12 +18,8 @@ namespace BookshelfBL.Models
 
         //TODO image
 
-        public AuthorModel(string name, int id)
-        {
-            Name = name;
-            Id = id;
-        }
-        public AuthorModel(string name, int id, DateOnly birthdate) : this(name, id)
+        
+        public AuthorModel(string name, int id, DateOnly birthdate) 
         {
             Birthdate = birthdate;
             Books = new List<BookModel>();
