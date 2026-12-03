@@ -21,8 +21,6 @@ namespace Bookshelf.ViewModels
         [Range(1, 5, ErrorMessage = "Please select an originality rating.")]
         public int OriginalityRating { get; set; }
 
-        [Range(typeof(decimal), "1", "5",
-            ErrorMessage = "Please complete all four aspect ratings.")]
         public decimal OverallRating { get; set; }
 
         public string? WrittenReview { get; set; }
