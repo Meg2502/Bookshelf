@@ -27,7 +27,7 @@ namespace BookshelfBL.Models
             AuthorID = authorid;
             ReleaseDate = releasedate;
 
-            
+
             Rating = 0; 
         }
 

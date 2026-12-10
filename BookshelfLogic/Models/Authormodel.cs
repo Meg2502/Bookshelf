@@ -36,14 +36,6 @@ namespace BookshelfBL.Models
             Biography = biography;
         }
 
-        public void AddBook(BookModel book)
-        {
-            if (book == null)
-            {
-                throw new ArgumentNullException(nameof(book));
-            }
-
-            Books.Add(book);
-        }
+      
     }
 }
