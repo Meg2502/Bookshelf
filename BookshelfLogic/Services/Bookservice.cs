@@ -27,7 +27,7 @@ namespace BookshelfBL.Services
                 throw new InvalidOperationException("Please fill in book title");
             }
 
-            if (book.AuthorID == 0)
+            if (book.Author == 0)
             {
                 throw new InvalidOperationException("Please select an author");
             }
@@ -46,7 +46,7 @@ namespace BookshelfBL.Services
             BookDTO dto = new BookDTO()
             {
                 Title = book.Title,
-                AuthorId = book.AuthorID,
+                AuthorId = book.Author,
                 Description = book.Description,
                 ReleaseDate = book.ReleaseDate,
                 Publisher = book.Publisher,

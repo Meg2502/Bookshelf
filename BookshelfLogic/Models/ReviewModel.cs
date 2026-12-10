@@ -7,8 +7,8 @@ namespace BookshelfBL.Models
 {
     public class ReviewModel
     {
-        public int UserId { get; private set; }
-        public int BookId { get; private set; }
+        //public UserModel User { get; private set; }
+        public BookModel Book { get; private set; }
         public int StoryRating { get; private set; }
         public int CharacterRating { get; private set; }
         public int WritingRating { get; private set; }
@@ -17,7 +17,7 @@ namespace BookshelfBL.Models
         public string WrittenReview { get; private set; } = string.Empty;
         public bool Spoiler { get; private set; }
         public int Visibility { get; private set; }
-        public DateTime Date { get; set; }
+        public DateTime Date { get; private set; }
 
         private decimal GetOverallRating(int storyrating, int characterrating, int writingrating, int originalityrating)
         {
@@ -25,11 +25,11 @@ namespace BookshelfBL.Models
             return OverallRating;
         }
 
-        public ReviewModel(int userId, int bookId, int storyR, int characterR, int writingR,
+        public ReviewModel(int userId, BookModel book, int storyR, int characterR, int writingR,
                             int originalityR,  bool spoiler, int visibility, string writtenreview = "")
         {
-            UserId = userId;
-            BookId = bookId;
+            //User = userId;
+            Book = book;
             StoryRating = storyR;
             CharacterRating = characterR;
             WritingRating = writingR;
