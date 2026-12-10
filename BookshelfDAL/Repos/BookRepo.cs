@@ -2,12 +2,13 @@ using BookshelfDAL;
 using BookshelfDAL.DTO;
 using BookshelfDAL.Interfaces;
 using Microsoft.Data.SqlClient;
+using Org.BouncyCastle.Asn1.X509;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Text;
 
-namespace BookshelfDAL.Book
+namespace BookshelfDAL.Repos
 {
     public class BookRepo : IBookRepo
     {
@@ -22,6 +23,7 @@ namespace BookshelfDAL.Book
         {
             using (SqlConnection connection = new SqlConnection(DBConnection.DBConnectionString))
             {
+                int AuthorId = dto.Author.Id;
                 connection.Open();
                 SqlCommand command = new SqlCommand(
                     "INSERT INTO book(title, authorid, releasedate, description, publisher, rating)" +
@@ -29,7 +31,7 @@ namespace BookshelfDAL.Book
                     " VALUES (@title, @authorid, @releasedate, @description, @publisher, @rating)", connection);
 
                 command.Parameters.AddWithValue("@title", dto.Title);
-                command.Parameters.AddWithValue("@authorid", dto.AuthorId);
+                command.Parameters.AddWithValue("@authorid", AuthorId);
                 command.Parameters.AddWithValue("@releasedate", (object?)dto.ReleaseDate ?? DBNull.Value);
                 command.Parameters.AddWithValue("@description", (object?)dto.Description ?? DBNull.Value);
                 command.Parameters.AddWithValue("@publisher", dto.Publisher);
@@ -49,6 +51,8 @@ namespace BookshelfDAL.Book
 
         public bool BookExists(string title, int authorId)
         {
+            
+
             using (SqlConnection connection = new SqlConnection(DBConnection.DBConnectionString))
             {
                 
@@ -63,7 +67,7 @@ namespace BookshelfDAL.Book
             }
         }
 
-        public List<BookDTO> GetAllBooks()
+        public List<BookDTO> GetAllBooks()      //todo inner join
         {
             using (SqlConnection connection = new SqlConnection(DBConnection.DBConnectionString))
             {
@@ -99,7 +103,7 @@ namespace BookshelfDAL.Book
                         };
                         books.Add(book);
                     }
-                    
+
                     using (SqlCommand genreCommand = new SqlCommand(
                         @"SELECT genreid from book_genre 
                             WHERE bookid =@bookid", connection))
@@ -119,53 +123,54 @@ namespace BookshelfDAL.Book
                 return books;
             }
         }
+        
 
 
-        public List<BookDTO> GetBooksForList()
-        {
-            using (SqlConnection connection = new SqlConnection(DBConnection.DBConnectionString))
-            {
-                connection.Open();
+        //public List<BookDTO> GetBooksForList() 
+        //{
+        //    using (SqlConnection connection = new SqlConnection(DBConnection.DBConnectionString))
+        //    {
+        //        connection.Open();
 
-                List<BookDTO> booksdd = new List<BookDTO>();
+        //        List<BookDTO> booksdd = new List<BookDTO>();
 
-                SqlCommand command = new SqlCommand("SELECT book.bookid, title, authorid FROM book", connection);
-                SqlDataReader reader = command.ExecuteReader();
-                while (reader.Read())
-                {
-                    int currentId = reader.GetInt32(0);
+        //        SqlCommand command = new SqlCommand("SELECT book.bookid, title, authorid FROM book", connection);
+        //        SqlDataReader reader = command.ExecuteReader();
+        //        while (reader.Read())
+        //        {
+        //            int currentId = reader.GetInt32(0);
 
-                    // 1. Check if the book is already in our list
-                    BookDTO book = booksdd.FirstOrDefault(a => a.Id == currentId);
+        //            // 1. Check if the book is already in our list
+        //            BookDTO book = booksdd.FirstOrDefault(a => a.Id == currentId);
 
-                    int authorid = reader.GetInt32(2);
-                    AuthorDTO authorDTO = _authorRepo.GetOneAuthorFromDB(authorid);
+        //            int authorid = reader.GetInt32(2);
+        //            AuthorDTO authorDTO = _authorRepo.GetOneAuthorFromDB(authorid);
 
-                    AuthorDTO authorOnlyNameId = new AuthorDTO
-                    {
-                        Id = authorDTO.Id,
-                        Name = authorDTO.Name
-                    };
-                        
+        //            AuthorDTO authorOnlyNameId = new AuthorDTO
+        //            {
+        //                Id = authorDTO.Id,
+        //                Name = authorDTO.Name
+        //            };
 
-                    // 2. If it doesn't exist, create it and add it to the list
-                    if (book == null)
-                    {
-                        book = new BookDTO
-                        {
-                            Id = currentId,
-                            Title = reader.GetString(1),
-                            Author = authorOnlyNameId,
-                        };
-                        booksdd.Add(book);
-                    }
-                }
-                reader.Close();
-                connection.Close();
 
-                return booksdd;
-            }
-        }
+        //            // 2. If it doesn't exist, create it and add it to the list
+        //            if (book == null)
+        //            {
+        //                book = new BookDTO
+        //                {
+        //                    Id = currentId,
+        //                    Title = reader.GetString(1),
+        //                    Author = authorOnlyNameId,
+        //                };
+        //                booksdd.Add(book);
+        //            }
+        //        }
+        //        reader.Close();
+        //        connection.Close();
+
+        //        return booksdd;
+        //    }
+        //}
 
     }
 }

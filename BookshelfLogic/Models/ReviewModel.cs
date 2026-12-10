@@ -1,13 +1,15 @@
 ﻿using MySqlX.XDevAPI.Common;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Text;
 
 namespace BookshelfBL.Models
 {
     public class ReviewModel
     {
-        //public UserModel User { get; private set; }
+        
+        public UserModel User { get; private set; }
         public BookModel Book { get; private set; }
         public int StoryRating { get; private set; }
         public int CharacterRating { get; private set; }
@@ -25,10 +27,10 @@ namespace BookshelfBL.Models
             return OverallRating;
         }
 
-        public ReviewModel(int userId, BookModel book, int storyR, int characterR, int writingR,
+        public ReviewModel(UserModel user, BookModel book, int storyR, int characterR, int writingR,
                             int originalityR,  bool spoiler, int visibility, string writtenreview = "")
         {
-            //User = userId;
+            User = user;
             Book = book;
             StoryRating = storyR;
             CharacterRating = characterR;

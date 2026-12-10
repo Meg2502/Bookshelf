@@ -10,7 +10,12 @@ namespace BookshelfBL.Models
     {
         public int Id { get; private set; }
 
+        [Required (ErrorMessage = "Please fill in book title")]
+        [MinLength (1)]
+        [MaxLength (100)]
         public string Title { get; private set; }
+
+        [Required (ErrorMessage = "Book needs an author to exist.")]
         public AuthorModel Author { get; private set; }
         public List<Genre> BookGenre { get; private set; }
         public string? Description { get; private set; }

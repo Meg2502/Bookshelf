@@ -1,7 +1,7 @@
 using BookshelfBL.Helpers.Mappers;
 using BookshelfBL.Models;
 using BookshelfDAL;
-using BookshelfDAL.Book;
+using BookshelfDAL.Repos;
 using BookshelfDAL.DTO;
 using BookshelfDAL.Interfaces;
 using System;
@@ -22,22 +22,14 @@ namespace BookshelfBL.Services
 
         public BookDTO CreateBook(BookModel book)
         {
-            if (string.IsNullOrWhiteSpace(book.Title))
-            {
-                throw new InvalidOperationException("Please fill in book title");
-            }
-
-            if (book.Author == 0)
-            {
-                throw new InvalidOperationException("Please select an author");
-            }
+            int authorid = book.Author.Id;
 
             if (book.BookGenre.Count == 0)
             {
                 book.BookGenre.Add(Genre.Unknown);
             }
 
-            if (_bookRepository.BookExists(book.Title.Trim(), book.AuthorID))
+            if (_bookRepository.BookExists(book.Title.Trim(), authorid))
             {
                 throw new InvalidOperationException("This book already exists"); 
                 
@@ -46,7 +38,7 @@ namespace BookshelfBL.Services
             BookDTO dto = new BookDTO()
             {
                 Title = book.Title,
-                AuthorId = book.Author,
+                Author = AuthorMapper.MapToDTO(book.Author),
                 Description = book.Description,
                 ReleaseDate = book.ReleaseDate,
                 Publisher = book.Publisher,

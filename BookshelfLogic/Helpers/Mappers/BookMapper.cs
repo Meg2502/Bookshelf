@@ -31,8 +31,10 @@ namespace BookshelfBL.Helpers.Mappers
                 }
             }
 
+            AuthorModel Author = AuthorMapper.MapToBusiness(dto.Author);
+
             //dan hier maak je een nieuw object ervan aan met de data uit de dto (dto.data)
-            BookModel book = new BookModel(dto.Title, dto.AuthorId, genres, dto.Description, dto.ReleaseDate, dto.Publisher);
+            BookModel book = new BookModel(dto.Id, dto.Title, Author, genres, dto.Description, dto.ReleaseDate, dto.Publisher);
 
             return book;
         }
@@ -48,6 +50,25 @@ namespace BookshelfBL.Helpers.Mappers
             return dtos.Select(dto => MapToBusiness(dto)).ToList();
         }
 
+        internal static BookDTO MapToDTO (BookModel book)
+        {
+       
+            BookDTO dto = new BookDTO()
+            {
+                Title = book.Title,
+                Author = AuthorMapper.MapToDTO(book.Author),
+                Description = book.Description,
+                ReleaseDate = book.ReleaseDate,
+                Publisher = book.Publisher,
+                Rating = 0
+            };
 
+            foreach (Genre genre in book.BookGenre)
+            {
+                dto.BookGenre.Add((int)genre);
+            }
+
+            return dto;
+        }
     }
 }

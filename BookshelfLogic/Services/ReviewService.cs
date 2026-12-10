@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Data;
 using System.Text;
 using BookshelfBL.Models;
+using BookshelfBL.Helpers.Mappers;
 using BookshelfDAL.DTO;
 using BookshelfDAL.Interfaces;
 using Google.Protobuf.WellKnownTypes;
@@ -33,17 +34,17 @@ namespace BookshelfBL.Services
 
         public void CreateReview(ReviewModel review)
         {
-            if (_reviewRepository.ReviewExists(review.BookId, review.UserId))
+            if (_reviewRepository.ReviewExists(review.Book.Id, review.User.Id))
             {
                 throw new InvalidOperationException("You can only write one review per book");
             }
 
-            if (review.UserId < 0)
+            if (review.User.Id < 0)
             {
                 throw new InvalidOperationException("Review needs to be coupled to a user");
             }
 
-            if (review.BookId < 0)
+            if (review.Book.Id < 0)
             {
                 throw new InvalidOperationException("Review needs to be coupled to a book");
             }
@@ -55,8 +56,8 @@ namespace BookshelfBL.Services
 
             ReviewDTO dto = new ReviewDTO()
             {
-                UserId = review.UserId,
-                BookId = review.BookId,
+                User = UserMapper.MapToDTO(review.User),
+                Book = BookMapper.MapToDTO(review.Book),
                 StoryRating = review.StoryRating,
                 CharacterRating = review.CharacterRating,
                 WritingRating = review.WritingRating,

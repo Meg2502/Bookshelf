@@ -21,26 +21,7 @@ namespace BookshelfBL.Helpers.Mappers
 
             //dan hier maak je een nieuw object ervan aan met de data uit de dto (dto.data)
             AuthorModel author = new AuthorModel(dto.Name, dto.Id, dto.Birthdate, dto.Gender, dto.Biography);
-
-
-            //Je hebt een lijst met boeken dus die moeten ook nog overgezet worden
-            if (dto.Books != null)
-            {
-                foreach (var bookdto in dto.Books)
-                {
-                    BookModel book = new BookModel(
-                        bookdto.Title,
-                        bookdto.AuthorId,
-                        bookdto.BookGenre
-                            .Select(genreId => (Genre)genreId)
-                            .ToList(),
-                        bookdto.Description,
-                        bookdto.ReleaseDate,
-                        bookdto.Publisher
-                        );
-                    author.AddBook(book);
-                }
-            }
+           
             return author;
         }
 
@@ -53,6 +34,24 @@ namespace BookshelfBL.Helpers.Mappers
             }
 
             return dtos.Select(dto => MapToBusiness(dto)).ToList();
+        }
+
+        internal static AuthorDTO MapToDTO(AuthorModel author)
+        {
+            if (author == null)
+            {
+                throw new ArgumentNullException(nameof(author));
+            }
+
+            AuthorDTO dto = new AuthorDTO
+            { Name =author.Name,
+                Id = author.Id,
+                Birthdate = author.Birthdate,
+                Gender = author.Gender,
+                Biography = author.Biography
+            };
+
+            return dto;
         }
 
         

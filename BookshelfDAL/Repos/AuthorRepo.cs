@@ -1,4 +1,3 @@
-using BookshelfDAL.Book;
 using BookshelfDAL.DTO;
 using BookshelfDAL.Interfaces;
 using Microsoft.Data.SqlClient;
@@ -54,12 +53,12 @@ namespace BookshelfDAL.Repos
                             Id = currentId,
                             Name = reader.GetString(1),
                             Birthdate = DateOnly.FromDateTime(reader.GetDateTime(2)),
-                            Gender = reader.GetString(3),
+                            Gender = reader.GetInt32(3),
                             Biography = reader.GetString(4),
                         };
                         authors.Add(author);
                     }
-                    author.Books.Add(new BookDTO { Id = reader.GetInt32(5) });
+                    
                 }
                 reader.Close();
                 connection.Close();
@@ -128,7 +127,7 @@ namespace BookshelfDAL.Repos
                         Id = reader.GetInt32(0),
                         Name = reader.GetString(1),
                         Birthdate = DateOnly.FromDateTime(reader.GetDateTime(2)),
-                        Gender = reader.IsDBNull(3) ? string.Empty : reader.GetString(3),
+                        Gender = reader.GetInt32(3),
                         Biography = reader.IsDBNull(4) ? string.Empty : reader.GetString(4)
                     };
                 }

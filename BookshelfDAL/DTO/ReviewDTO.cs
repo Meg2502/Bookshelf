@@ -6,8 +6,8 @@ namespace BookshelfDAL.DTO
 {
     public class ReviewDTO
     {
-        public int UserId { get;  set; }
-        public int BookId { get;  set; }
+        public UserDTO User { get;  set; }
+        public BookDTO Book { get;  set; }
         public int StoryRating { get;  set; }
         public int CharacterRating { get; set; }
         public int WritingRating { get;  set; }

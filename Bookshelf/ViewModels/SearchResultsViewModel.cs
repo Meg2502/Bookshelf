@@ -6,8 +6,8 @@ namespace Bookshelf.ViewModels
     public class SearchResultsViewModel
     {
         public string SearchString { get; set; } = string.Empty;
-        public List<BookSearchModel> Books { get; set; } = new List<BookSearchModel>();
-        public List<AuthorSearchModel> Authors { get; set; } = new List<AuthorSearchModel>();
+        public List<BookModel> Books { get; set; } = new List<BookModel>();
+        public List<AuthorModel> Authors { get; set; } = new List<AuthorModel>();
 
         public bool HasResults => Books.Count > 0 || Authors.Count > 0;
     }
@@ -15,7 +15,7 @@ namespace Bookshelf.ViewModels
     public class LogBookResultsViewModel
     {
         public string SearchString { get; set; } = string.Empty;
-        public List<BookSearchModel> Books { get; set; } = new List<BookSearchModel>();
+        public List<BookModel> Books { get; set; } = new List<BookModel>();
         public bool HasResults => Books.Count > 0;
     }
 }

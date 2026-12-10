@@ -15,6 +15,8 @@ namespace BookshelfDAL.Repos
         {
             using (SqlConnection connection = new SqlConnection(DBConnection.DBConnectionString))
             {
+                int UserId = dto.User.Id;
+                int BookId = dto.Book.Id;
                 connection.Open();
                 SqlCommand command = new SqlCommand(
                     "INSERT INTO review(userid, bookid, storyrating, characterrating, writingrating, originalityrating," +
@@ -22,8 +24,8 @@ namespace BookshelfDAL.Repos
                     "VALUES (@userid, @bookid, @storyrating, @characterrating, @writingrating, @originalityrating," +
                     "@overallrating, @writtenreview, @spoiler, @visibility, @date)", connection);
 
-                command.Parameters.AddWithValue("@userid", dto.UserId);
-                command.Parameters.AddWithValue("@bookid", dto.BookId);
+                command.Parameters.AddWithValue("@userid", UserId);
+                command.Parameters.AddWithValue("@bookid", BookId);
                 command.Parameters.AddWithValue("@storyrating", dto.StoryRating);
                 command.Parameters.AddWithValue("@characterrating", dto.CharacterRating);
                 command.Parameters.AddWithValue("@writingrating", dto.WritingRating);
@@ -53,41 +55,41 @@ namespace BookshelfDAL.Repos
             }
         }
 
-        public List<ReviewDTO> GetAllUserReviews(int userid)
-        {
-            using (SqlConnection connection = new SqlConnection(DBConnection.DBConnectionString))
-            {
-                List<ReviewDTO> userreviews = new List<ReviewDTO>();
+        //public List<ReviewDTO> GetAllUserReviews(int userid)
+        //{
+        //    using (SqlConnection connection = new SqlConnection(DBConnection.DBConnectionString))
+        //    {
+        //        List<ReviewDTO> userreviews = new List<ReviewDTO>();
 
-                connection.Open();
-                SqlCommand command = new SqlCommand("SELECT review.userid, bookid, storyrating, characterrating, writingrating, originalityrating, " +
-                    "overallrating, writtenreview, spoiler, visibility, date) FROM review  WHERE review.userid LIKE @userid", connection);
+        //        connection.Open();
+        //        SqlCommand command = new SqlCommand("SELECT review.userid, bookid, storyrating, characterrating, writingrating, originalityrating, " +
+        //            "overallrating, writtenreview, spoiler, visibility, date) FROM review  WHERE review.userid LIKE @userid", connection);
 
 
-                using (SqlDataReader reader = command.ExecuteReader())
-                {
-                    while (reader.Read())
-                    {
-                        ReviewDTO review = new ReviewDTO
-                        {
-                            UserId = reader.GetInt32(0),
-                            BookId = reader.GetInt32(1),
-                            StoryRating = reader.GetInt32(2),
-                            CharacterRating = reader.GetInt32(3),
-                            WritingRating = reader.GetInt32(4),
-                            OriginalityRating = reader.GetInt32(5),
-                            OverallRating = reader.GetDecimal(6),
-                            WrittenReview = reader.IsDBNull(7) ? string.Empty : reader.GetString(7),
-                            Spoiler = reader.GetBoolean(8),
-                            Visibility = reader.GetInt32(9),
-                            Date = reader.GetDateTime(10)
-                        };
-                        userreviews.Add(review);
-                    }
-                }
-                return userreviews;
-            }
-        }
+        //        using (SqlDataReader reader = command.ExecuteReader())
+        //        {
+        //            while (reader.Read())
+        //            {
+        //                ReviewDTO review = new ReviewDTO
+        //                {
+        //                    User = reader.GetInt32(0), //todo
+        //                    Book = reader.GetInt32(1), //todo
+        //                    StoryRating = reader.GetInt32(2),
+        //                    CharacterRating = reader.GetInt32(3),
+        //                    WritingRating = reader.GetInt32(4),
+        //                    OriginalityRating = reader.GetInt32(5),
+        //                    OverallRating = reader.GetDecimal(6),
+        //                    WrittenReview = reader.IsDBNull(7) ? string.Empty : reader.GetString(7),
+        //                    Spoiler = reader.GetBoolean(8),
+        //                    Visibility = reader.GetInt32(9),
+        //                    Date = reader.GetDateTime(10)
+        //                };
+        //                userreviews.Add(review);
+        //            }
+        //        }
+        //        return userreviews;
+        //    }
+        //}
     }
     
 }

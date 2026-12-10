@@ -1,4 +1,5 @@
-﻿using BookshelfBL.Models;
+﻿using BookshelfBL.Helpers.Mappers;
+using BookshelfBL.Models;
 using BookshelfDAL;
 using BookshelfDAL.DTO;
 using BookshelfDAL.Interfaces;
@@ -19,27 +20,55 @@ namespace BookshelfBL.Services
         public SearchResult GetSearchResults(string searchstring)
         {
             SearchResult results = new SearchResult();
- 
+
+            
+
             foreach (BookDTO dto in _repo.GetBookSearchResults(searchstring))
             {
-                results.Books.Add(new BookSearchModel(dto.Id, dto.Title, dto.AuthorName));
+                List<Genre> genres = new List<Genre>();
+
+                // Hier BookGenre overzetten naar een lijst met ints
+                if (dto.BookGenre != null)
+                {
+                    foreach (int genreid in dto.BookGenre)
+                    {
+                        genres.Add((Genre)genreid);
+                    }
+                }
+
+                AuthorModel Author = AuthorMapper.MapToBusiness(dto.Author);
+
+                results.Books.Add(new BookModel(dto.Id, dto.Title, Author, genres, dto.Description, dto.ReleaseDate, dto.Publisher));
             }
 
             foreach (AuthorDTO dto in _repo.GetAuthorSearchResults(searchstring))
             {
-                results.Authors.Add(new AuthorSearchModel(dto.Id, dto.Name, dto.Birthdate));
+                results.Authors.Add(new AuthorModel(dto.Name, dto.Id, dto.Birthdate, dto.Gender, dto.Biography));
             }
 
             return results;
         }
 
-        public List<BookSearchModel> SearchBooksToLog(string booksearch)
+        public List<BookModel> SearchBooksToLog(string booksearch)
         {
-            List<BookSearchModel> bookresults = new List<BookSearchModel>();
+            List<BookModel> bookresults = new List<BookModel>();
 
             foreach (BookDTO dto in _repo.GetBookSearchResults(booksearch))
             {
-                bookresults.Add(new BookSearchModel(dto.Id, dto.Title, dto.AuthorName));
+                List<Genre> genres = new List<Genre>();
+
+                // Hier BookGenre overzetten naar een lijst met ints
+                if (dto.BookGenre != null)
+                {
+                    foreach (int genreid in dto.BookGenre)
+                    {
+                        genres.Add((Genre)genreid);
+                    }
+                }
+
+                AuthorModel Author = AuthorMapper.MapToBusiness(dto.Author);
+
+                bookresults.Add(new BookModel(dto.Id, dto.Title, Author, genres, dto.Description, dto.ReleaseDate, dto.Publisher));
             }
             return bookresults;
         }

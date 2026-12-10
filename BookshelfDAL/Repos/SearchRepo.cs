@@ -11,6 +11,12 @@ namespace BookshelfDAL.Repos
 {
     public class SearchRepo : ISearchRepo
     {
+        private readonly IAuthorRepo _authorRepo;
+        public SearchRepo(IAuthorRepo authorrepo)
+        {
+            _authorRepo = authorrepo;
+        }
+
         public List<BookDTO> GetBookSearchResults(string searchstring)
         {
             using (SqlConnection connection = new SqlConnection(DBConnection.DBConnectionString))
@@ -18,7 +24,8 @@ namespace BookshelfDAL.Repos
                 List<BookDTO> bookresults = new List<BookDTO>();
 
                 connection.Open();
-                SqlCommand command = new SqlCommand("SELECT book.bookid, book.title, author.name FROM book INNER JOIN author ON book.authorid = author.authorid WHERE book.title LIKE @searchstring", connection);
+                SqlCommand command = new SqlCommand("SELECT book.book.title, authorid, releasedate, description, publisher, rating, FROM book  WHERE book.title LIKE @searchstring", connection);
+
 
                 command.Parameters.AddWithValue("@searchstring", "%" + searchstring + "%");
 
@@ -26,11 +33,19 @@ namespace BookshelfDAL.Repos
                 {
                     while (reader.Read())
                     {
+                        int authorid = reader.GetInt32(2);
+                        AuthorDTO authorDTO = _authorRepo.GetOneAuthorFromDB(authorid);
+
                         BookDTO book = new BookDTO
                         {
-                                Id = reader.GetInt32(0),
-                                Title = reader.GetString(1),
-                                AuthorName = reader.GetString(2),
+                            Id = reader.GetInt32(0),
+                            Title = reader.GetString(1),
+                            Author = authorDTO,
+                            BookGenre = new List<int>(),
+                            ReleaseDate = DateOnly.FromDateTime(reader.GetDateTime(3)),
+                            Description = reader.GetString(4),
+                            Publisher = reader.GetString(5),
+                            Rating = reader.GetInt32(6),
                         };
                         bookresults.Add(book);
                     }
@@ -47,7 +62,7 @@ namespace BookshelfDAL.Repos
 
                 connection.Open();
 
-                SqlCommand command = new SqlCommand("SELECT author.authorid, name, birthdate FROM author WHERE author.name LIKE @searchstring", connection);
+                SqlCommand command = new SqlCommand("SELECT author.authorid, name, birthdate, gender, biography FROM author WHERE author.name LIKE @searchstring", connection);
                 
                 command.Parameters.AddWithValue("@searchstring", "%" + searchstring + "%");
                 
@@ -60,6 +75,8 @@ namespace BookshelfDAL.Repos
                                 Id = reader.GetInt32(0),
                                 Name = reader.GetString(1),
                                 Birthdate = DateOnly.FromDateTime(reader.GetDateTime(2)),
+                                Gender = reader.GetInt32(3),
+                                Biography = reader.GetString(4),
                             };
                             authorresults.Add(author);
                     }

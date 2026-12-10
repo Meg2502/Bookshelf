@@ -12,15 +12,14 @@ namespace Bookshelf.Controllers
 {
     public class BookController : Controller
     {
-        private readonly AuthorService _authorService = new AuthorService(); //Bad example, create an object of the authorservice class
+        private readonly AuthorService _authorService ; //Bad example, create an object of the authorservice class
         //private readonly AuthorService _authorService; 
         private readonly BookService _bookService;
 
-        public BookController(BookService bookService)
-            //, AuthorService authorservice)
+        public BookController(BookService bookService,   AuthorService authorservice)
         {
             _bookService = bookService;
-            //_authorService = authorservice;
+            _authorService = authorservice;
         }
 
         public IActionResult Index()
@@ -71,7 +70,9 @@ namespace Bookshelf.Controllers
                 Book.SelectedGenres.Add(Genre.Unknown);
             }
 
-            BookModel book = new BookModel(Book.Title, Book.AuthorID, Book.SelectedGenres,
+
+
+            BookModel book = new BookModel(Book.Title, Book.Author, Book.SelectedGenres,
                 Book.Description, Book.ReleaseDate, Book.Publisher);
 
             try 

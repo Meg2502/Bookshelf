@@ -4,7 +4,13 @@ using System.Text;
 
 namespace BookshelfBL.Models
 {
-    internal class UserModel
+    public class UserModel
     {
+        public int Id { get; private set; }
+
+        public UserModel (int id)
+        {
+            Id = id;
+        }
     }
 }
