@@ -11,8 +11,8 @@ public class AuthorDTO
     public int Id { get;  set; }
 
     public DateOnly Birthdate { get;  set; }
-    public int Gender { get; set; }
-    public string Biography { get;  set; }
+    public int? Gender { get; set; }
+    public string? Biography { get;  set; }
     
 
 }

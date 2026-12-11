@@ -14,15 +14,15 @@
     </div>
 
    <div>
-        <label asp-for="AuthorID">Author:</label>
-        <select asp-for="AuthorID"
+        <label asp-for="AuthorId">Author:</label>
+        <select asp-for="AuthorId"
                 class="form-control">
                 <option value="">Select Author</option>
                 @foreach (var author in Model.ExistingAuthors)
                     {
                         <option value="@author.Id">@author.Name, @author.Birthdate  </option>
                     }
-        <span asp-validation-for="AuthorID"></span>
+        <span asp-validation-for="AuthorId"></span>
         </select>
         
      </div>

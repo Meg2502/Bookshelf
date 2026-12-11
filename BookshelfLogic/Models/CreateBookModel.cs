@@ -1,0 +1,55 @@
+﻿using System.ComponentModel.DataAnnotations;
+using System.Globalization;
+using System.Net;
+using static BookshelfBL.Models.BookModel;
+
+
+namespace BookshelfBL.Models
+{
+    public class CreateBookModel
+    {
+        public string Title { get; private set; }
+        public int AuthorId { get; private set; }
+        public List<Genre> BookGenre { get; private set; }
+        public string? Description { get; private set; }
+        public DateOnly? ReleaseDate { get; private set; }
+        public string Publisher { get; private set; }
+        public decimal Rating { get; private set; }
+
+
+        //TODO image
+
+        public CreateBookModel(string title, int authorid, List<Genre> bookgenre,
+                           string? description, DateOnly? releasedate, string publisher)
+        {
+            Title = title;
+            AuthorId = authorid;
+            BookGenre = bookgenre;
+            Description = description;
+            Publisher = publisher;
+            Rating = 0;
+
+            if (string.IsNullOrWhiteSpace(Title))
+            {
+                throw new InvalidOperationException("Please fill in book title");
+            }
+
+            if (Title.Length > 100)
+            {
+                throw new InvalidOperationException("Book title is too long");
+            }
+
+            if (Title.Length < 2)
+            {
+                throw new InvalidOperationException("Book title is too short");
+            }
+
+            if (AuthorId == 0)
+            {
+                throw new InvalidOperationException("Please select an author");
+            }
+
+
+        }
+    }
+}

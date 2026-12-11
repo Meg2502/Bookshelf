@@ -52,8 +52,8 @@ namespace BookshelfDAL.Repos
                                 Id = reader.GetInt32(7),
                                 Name = reader.GetString(8),
                                 Birthdate = DateOnly.FromDateTime(reader.GetDateTime(9)),
-                                Gender = reader.GetInt32(10),
-                                Biography = reader.GetString(11),
+                                Gender = reader.IsDBNull(10) ? null : reader.GetInt32(10),
+                                Biography = reader.IsDBNull(11) ? null :reader.GetString(11),
                             };
 
                             book = new BookDTO
@@ -63,12 +63,10 @@ namespace BookshelfDAL.Repos
                                 Author = bookauthor,
                                 BookGenre = new List<int>(),
                                 ReleaseDate = DateOnly.FromDateTime(reader.GetDateTime(3)),
-                                Description = reader.GetString(4),
+                                Description = reader.IsDBNull(4) ? null : reader.GetString(4),
                                 Publisher = reader.GetString(5),
                                 Rating = reader.GetInt32(6),
                             };
-
-                            
 
                             bookresults.Add(book);
                         }
@@ -83,21 +81,16 @@ namespace BookshelfDAL.Repos
                     {
                         while (reader.Read())
                         {
-                            int currentid = reader.GetInt32(0);
 
-                            AuthorDTO author = authorresults.FirstOrDefault(b => b.Id == currentid);
-
-                            if (author == null)
-                            {
-                                authorresults.Add(new AuthorDTO
-                                {
-                                    Id = reader.GetInt32(0),
-                                    Name = reader.GetString(1),
-                                    Birthdate = DateOnly.FromDateTime(reader.GetDateTime(2)),
-                                    Gender = reader.GetInt32(3),
-                                    Biography = reader.GetString(4),
-                                });
-                            }
+                           authorresults.Add(new AuthorDTO
+                           {
+                               Id = reader.GetInt32(0),
+                               Name = reader.GetString(1),
+                               Birthdate = DateOnly.FromDateTime(reader.GetDateTime(2)),
+                               Gender = reader.IsDBNull(3) ? null : reader.GetInt32(3),
+                               Biography = reader.IsDBNull(4) ? null : reader.GetString(4)
+                           });
+                         
                         }
                     }
                 }
@@ -118,9 +111,9 @@ namespace BookshelfDAL.Repos
                     "SELECT b.bookid, b.title, b.authorid, b.releasedate, b.description, b.publisher, b.rating, " +
                     "a.authorid, a.name, a.birthdate, a.gender, a.biography," +
                     "g.genreid " +
-                    "FROM book as b " +
-                    "INNER JOIN author as a ON b.authorid = a.authorid " +
-                    "INNER JOIN book_genre as g ON b.bookid = g.bookid " +      // op het moment dat je boeken zonder genre hebt gebruik je hier left join
+                    "FROM book AS b " +
+                    "INNER JOIN author AS a ON b.authorid = a.authorid " +
+                    "INNER JOIN book_genre AS g ON b.bookid = g.bookid " +      // op het moment dat je boeken zonder genre hebt gebruik je hier left join
                     "WHERE b.title LIKE @searchstring" 
                     , connection);
 
@@ -130,28 +123,35 @@ namespace BookshelfDAL.Repos
                 {
                     while (reader.Read())
                     {
-                        AuthorDTO bookauthor = new AuthorDTO
-                        {
-                            Id = reader.GetInt32(7),
-                            Name = reader.GetString(8),
-                            Birthdate = DateOnly.FromDateTime(reader.GetDateTime(9)),
-                            Gender = reader.GetInt32(10),
-                            Biography = reader.GetString(11),
-                        };
+                        int currentid = reader.GetInt32(0);
 
-                        BookDTO book = new BookDTO
-                        {
-                            Id = reader.GetInt32(0),
-                            Title = reader.GetString(1),
-                            Author = bookauthor,
-                            BookGenre = new List<int>(),
-                            ReleaseDate = DateOnly.FromDateTime(reader.GetDateTime(3)),
-                            Description = reader.GetString(4),
-                            Publisher = reader.GetString(5),
-                            Rating = reader.GetInt32(6),
-                        };
+                        BookDTO book = bookresults.FirstOrDefault(b => b.Id == currentid);
 
-                        bookresults.Add(book);
+                        if (book == null)
+                        {
+                            AuthorDTO bookauthor = new AuthorDTO
+                            {
+                                Id = reader.GetInt32(7),
+                                Name = reader.GetString(8),
+                                Birthdate = DateOnly.FromDateTime(reader.GetDateTime(9)),
+                                Gender = reader.IsDBNull(10) ? null : reader.GetInt32(10),
+                                Biography = reader.IsDBNull(11) ? null : reader.GetString(11),
+                            };
+
+                            book = new BookDTO
+                            {
+                                Id = reader.GetInt32(0),
+                                Title = reader.GetString(1),
+                                Author = bookauthor,
+                                BookGenre = new List<int>(),
+                                ReleaseDate = DateOnly.FromDateTime(reader.GetDateTime(3)),
+                                Description = reader.GetString(4),
+                                Publisher = reader.GetString(5),
+                                Rating = reader.GetInt32(6),
+                            };
+
+                            bookresults.Add(book);
+                        }
 
                         if (!reader.IsDBNull(12))
                         {

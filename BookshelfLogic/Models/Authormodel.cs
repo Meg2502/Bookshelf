@@ -16,8 +16,8 @@ namespace BookshelfBL.Models
 
         [Required (ErrorMessage ="Birthdate required.")]
         public DateOnly Birthdate { get; private set; }
-        public int Gender { get; private set; }
-        public string Biography { get; private set; }
+        public int? Gender { get; private set; }
+        public string? Biography { get; private set; }
 
         //TODO image
 
@@ -30,7 +30,8 @@ namespace BookshelfBL.Models
         }
 
 
-        public AuthorModel(string name, int id, DateOnly birthdate, int gender, string biography) : this(name, id, birthdate)
+
+        public AuthorModel(string name, int id, DateOnly birthdate, int? gender, string? biography) : this(name, id, birthdate)
         {
             Gender = gender;
             Biography = biography;

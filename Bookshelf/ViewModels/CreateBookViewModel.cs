@@ -15,7 +15,7 @@ namespace Bookshelf.ViewModels
         public string Title { get; set; }
 
         [Required(ErrorMessage = "Please select an author.")]
-        public int AuthorID { get; set; }
+        public int AuthorId { get; set; }
         public List<AuthorModel> ExistingAuthors { get; set; } = new();
 
         public List<BookshelfBL.Genre>? SelectedGenres { get; set; } = new();

@@ -10,5 +10,6 @@ namespace BookshelfDAL.Interfaces
         int Add(BookDTO dto);
         bool BookExists(string title, int AuthorId);
         //List<BookDTO> GetBooksForList();
+        BookDTO GetOneBook(int id);
     }
 }

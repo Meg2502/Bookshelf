@@ -72,7 +72,7 @@ namespace Bookshelf.Controllers
 
 
 
-            BookModel book = new BookModel(Book.Title, Book.Author, Book.SelectedGenres,
+            CreateBookModel book = new CreateBookModel(Book.Title, Book.AuthorId, Book.SelectedGenres,
                 Book.Description, Book.ReleaseDate, Book.Publisher);
 
             try 

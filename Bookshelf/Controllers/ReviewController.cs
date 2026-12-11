@@ -10,10 +10,14 @@ namespace Bookshelf.Controllers
     public class ReviewController : Controller
     {
         private readonly ReviewService _reviewservice;
+        private readonly BookService _bookService;
+        //private readonly UserService _userService;
 
-        public ReviewController(ReviewService reviewservice)
+        public ReviewController(ReviewService reviewservice, BookService bookService)//, UserService userService)
         {
             _reviewservice = reviewservice;
+            _bookService = bookService;
+            //_userService = userService;
         }
 
         // GET: ReviewController
@@ -25,10 +29,23 @@ namespace Bookshelf.Controllers
 
 
         // GET: ReviewController/Create
-        public ActionResult AddReview(int bookid)
+        public ActionResult AddReview(int bookId, int userId)
         {
+            BookModel? book=_bookService.GetBookById(bookId);
+
+            UserModel user = new UserModel(1);
+
+            //UserModel? user=_userService.GetUserById(userId);
+
+            if (book == null || user == null)
+            {
+                return NotFound();
+            }
+
             CreateReviewViewModel viewModel = new CreateReviewViewModel();
-            viewModel.BookId = bookid;
+
+            viewModel.Book = book;
+            viewModel.User = user;
 
             //todo get userid
             return View(viewModel);
@@ -39,15 +56,15 @@ namespace Bookshelf.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult AddReview(CreateReviewViewModel review)
         {
-            review.UserId = 1;
-
-
+            
             if (!ModelState.IsValid)
             {
                 return View(review);
             }
 
-            ReviewModel newreview = new ReviewModel(review.UserId, review.BookId, review.StoryRating, review.CharacterRating,
+            
+
+            ReviewModel newreview = new ReviewModel(review.User, review.Book, review.StoryRating, review.CharacterRating,
                 review.WritingRating, review.OriginalityRating, review.Spoiler, review.Visibility, review.WrittenReview);
             try
             {

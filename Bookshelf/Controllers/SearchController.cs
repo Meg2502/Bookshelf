@@ -4,6 +4,7 @@ using BookshelfBL.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Conventions;
+using MySqlX.XDevAPI.Common;
 
 namespace Bookshelf.Controllers
 {
@@ -21,11 +22,33 @@ namespace Bookshelf.Controllers
         {
             if (String.IsNullOrWhiteSpace(searchString))
             {
-                
                 return View("NoResultsFound");
             }
 
+            
+
             SearchResult result = _searchservice.GetSearchResults(searchString);
+
+
+            //foreach (var book in result.Books)
+            //{
+            //    Books.Add(new BookSearchViewModel
+            //    {
+            //        Id = book.Id,
+            //        Title = book.Title,
+            //        AuthorName = book.Author.Name 
+            //    });
+            //}
+
+            //foreach (var author in result.Authors)
+            //{
+            //    Authors.Add(new AuthorSearchViewModel
+            //    {
+            //        Id = author.Id,
+            //        Name = author.Name,
+            //        Birthdate = author.Birthdate
+            //    });
+            //}
 
             SearchResultsViewModel viewModel = new SearchResultsViewModel
             {
@@ -46,18 +69,21 @@ namespace Bookshelf.Controllers
 
                 return View(new LogBookResultsViewModel());
             }
+            
 
-            List<BookSearchModel> bookresults = _searchservice.SearchBooksToLog(booksearch); //hier krijg je Businessmodel terug
+            List<BookModel> bookresults = _searchservice.SearchBooksToLog(booksearch); //hier krijg je Businessmodel terug
+
 
             LogBookResultsViewModel viewModel = new LogBookResultsViewModel //maak er een viewmodel van
             {
                 SearchString = booksearch,
                 Books = bookresults,
-                
+
             };
 
             return View(viewModel);
         }
+
 
 
 

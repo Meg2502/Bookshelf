@@ -6,8 +6,10 @@ namespace Bookshelf.ViewModels
 {
     public class CreateReviewViewModel
     {
-        public int UserId { get; set; }
-        public int BookId { get; set; }
+        public UserModel User { get; set; }
+
+        [Required]
+        public BookModel Book { get; set; }
 
         [Range(1, 5, ErrorMessage = "Please select a story rating.")]
         public int StoryRating { get; set; }

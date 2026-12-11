@@ -20,16 +20,16 @@ namespace BookshelfBL.Services
             _bookRepository = bookRepository;
         }
 
-        public BookDTO CreateBook(BookModel book)
+        public BookDTO CreateBook(CreateBookModel book)
         {
-            int authorid = book.Author.Id;
+            
 
             if (book.BookGenre.Count == 0)
             {
                 book.BookGenre.Add(Genre.Unknown);
             }
 
-            if (_bookRepository.BookExists(book.Title.Trim(), authorid))
+            if (_bookRepository.BookExists(book.Title.Trim(), book.AuthorId))
             {
                 throw new InvalidOperationException("This book already exists"); 
                 
@@ -38,7 +38,7 @@ namespace BookshelfBL.Services
             BookDTO dto = new BookDTO()
             {
                 Title = book.Title,
-                Author = AuthorMapper.MapToDTO(book.Author),
+                AuthorId = book.AuthorId,
                 Description = book.Description,
                 ReleaseDate = book.ReleaseDate,
                 Publisher = book.Publisher,
@@ -54,6 +54,16 @@ namespace BookshelfBL.Services
 
                 return dto;
             }
+
+        public BookModel GetBookById (int id)
+        {
+            BookDTO dto = _bookRepository.GetOneBook(id);
+            if (dto == null)
+            {
+                return null;
+            }
+            return BookMapper.MapToBusiness(dto);
+        }
 
         public void UpdateBook(BookModel book)
         {
