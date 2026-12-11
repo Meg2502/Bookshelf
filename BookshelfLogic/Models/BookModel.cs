@@ -9,13 +9,7 @@ namespace BookshelfBL.Models
     public class BookModel
     {
         public int Id { get; private set; }
-
-        [Required (ErrorMessage = "Please fill in book title")]
-        [MinLength (1)]
-        [MaxLength (100)]
         public string Title { get; private set; }
-
-        [Required (ErrorMessage = "Book needs an author to exist.")]
         public AuthorModel Author { get; private set; }
         public List<Genre> BookGenre { get; private set; }
         public string? Description { get; private set; }
@@ -36,6 +30,28 @@ namespace BookshelfBL.Models
             Description = description;
             Publisher = publisher;
             Rating = 0;
+
+            if (string.IsNullOrWhiteSpace(Title))
+            {
+                throw new InvalidOperationException("Please fill in book title");
+            }
+
+            if (Title.Length > 100)
+            {
+                throw new InvalidOperationException("Book title is too long");
+            }
+
+            if (Title.Length < 2)
+            {
+                throw new InvalidOperationException("Book title is too short");
+            }
+
+            if (Author == null)
+            {
+                throw new InvalidOperationException("Please select an author");
+            }
+
+
         }
     }
 }

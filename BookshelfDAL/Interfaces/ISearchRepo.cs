@@ -8,7 +8,7 @@ namespace BookshelfDAL.Interfaces
 {
     public interface ISearchRepo
     {
-        public List<BookDTO> GetBookSearchResults(string searchstring);
-        public List<AuthorDTO> GetAuthorSearchResults(string searchstring);
+        (List<BookDTO>, List<AuthorDTO>) GetSearchResults(string searchstring); 
+        List<BookDTO> GetBookSearchResults(string searchstring);
     }
 }

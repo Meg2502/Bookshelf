@@ -7,7 +7,7 @@ namespace BookshelfDAL.Interfaces
 {
     public interface IBookRepo
     {
-        void Add(BookDTO dto);
+        int Add(BookDTO dto);
         bool BookExists(string title, int AuthorId);
         //List<BookDTO> GetBooksForList();
     }

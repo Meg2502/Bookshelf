@@ -8,6 +8,14 @@ namespace BookshelfBL.Models
     {
         public List<BookModel> Books { get; set; } = new List<BookModel>();
         public List<AuthorModel> Authors { get; set; } = new List<AuthorModel>();
+
+
+        public SearchResult (List<BookModel> books, List <AuthorModel> authors)
+        {
+            Books = books;
+            Authors = authors;
+        }
+            
     }
 
     //public class BookSearchModel 

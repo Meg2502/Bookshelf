@@ -19,15 +19,16 @@ namespace BookshelfDAL.Repos
         }
 
        
-        public void Add(BookDTO dto)
+        public int Add(BookDTO dto)
         {
             using (SqlConnection connection = new SqlConnection(DBConnection.DBConnectionString))
             {
                 int AuthorId = dto.Author.Id;
+
                 connection.Open();
                 SqlCommand command = new SqlCommand(
                     "INSERT INTO book(title, authorid, releasedate, description, publisher, rating)" +
-                    " OUTPUT INSERTED.bookid" +   
+                    " OUTPUT INSERTED.bookid" +
                     " VALUES (@title, @authorid, @releasedate, @description, @publisher, @rating)", connection);
 
                 command.Parameters.AddWithValue("@title", dto.Title);
@@ -46,12 +47,13 @@ namespace BookshelfDAL.Repos
                     genreCommand.Parameters.AddWithValue("@genreid", genreId);
                     genreCommand.ExecuteNonQuery();
                 }
+                
+                return bookid;
             }
         }
 
         public bool BookExists(string title, int authorId)
         {
-            
 
             using (SqlConnection connection = new SqlConnection(DBConnection.DBConnectionString))
             {
@@ -67,7 +69,7 @@ namespace BookshelfDAL.Repos
             }
         }
 
-        public List<BookDTO> GetAllBooks()      //todo inner join
+        public List<BookDTO> GetAllBooks()      //todo inner join, method not needed at the moment, look in searchrepo for improving
         {
             using (SqlConnection connection = new SqlConnection(DBConnection.DBConnectionString))
             {
@@ -75,7 +77,8 @@ namespace BookshelfDAL.Repos
 
                 List<BookDTO> books = new List<BookDTO>();
 
-                SqlCommand command = new SqlCommand("SELECT book.title, authorid, releasedate, description, publisher, rating FROM book", connection);
+                SqlCommand command = new SqlCommand(
+                    "SELECT title, authorid, releasedate, description, publisher, rating FROM book", connection);
                 SqlDataReader reader = command.ExecuteReader();
                 while (reader.Read())
                 {

@@ -19,11 +19,14 @@ namespace BookshelfBL.Services
         }
         public SearchResult GetSearchResults(string searchstring)
         {
-            SearchResult results = new SearchResult();
+            List<BookModel> bookresults = new List<BookModel>();
+            List<AuthorModel> authorresults = new List<AuthorModel>();
 
-            
+            var (booksearchresults, authorsearchresults) = _repo.GetSearchResults(searchstring)
+                
+            ;
 
-            foreach (BookDTO dto in _repo.GetBookSearchResults(searchstring))
+            foreach (BookDTO dto in booksearchresults)
             {
                 List<Genre> genres = new List<Genre>();
 
@@ -37,16 +40,16 @@ namespace BookshelfBL.Services
                 }
 
                 AuthorModel Author = AuthorMapper.MapToBusiness(dto.Author);
+                bookresults.Add(new BookModel(dto.Id, dto.Title, Author, genres, dto.Description, dto.ReleaseDate, dto.Publisher));
 
-                results.Books.Add(new BookModel(dto.Id, dto.Title, Author, genres, dto.Description, dto.ReleaseDate, dto.Publisher));
             }
 
-            foreach (AuthorDTO dto in _repo.GetAuthorSearchResults(searchstring))
+            foreach (AuthorDTO dto in authorsearchresults)
             {
-                results.Authors.Add(new AuthorModel(dto.Name, dto.Id, dto.Birthdate, dto.Gender, dto.Biography));
+                authorresults.Add(new AuthorModel(dto.Name, dto.Id, dto.Birthdate, dto.Gender, dto.Biography));
             }
 
-            return results;
+            return new SearchResult(bookresults, authorresults);
         }
 
         public List<BookModel> SearchBooksToLog(string booksearch)
