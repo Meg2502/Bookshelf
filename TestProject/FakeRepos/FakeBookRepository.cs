@@ -11,10 +11,11 @@ namespace TestProject.FakeRepos
 
         public bool AddWasCalled { get; private set; }
 
-        public void Add(BookDTO dto)
+        public int Add(BookDTO dto)
         {
             AddWasCalled = true;
             Books.Add(dto);
+            return dto.Id;
         }
 
         public bool BookExists(string title, int authorId)
@@ -24,6 +25,12 @@ namespace TestProject.FakeRepos
                 book.AuthorId == authorId);
         }
 
+        public BookDTO GetOneBook(int id)
+        {
+            throw new NotImplementedException();
+        }
+
+        
     }
 }
 

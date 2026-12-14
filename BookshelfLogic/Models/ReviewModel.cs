@@ -30,6 +30,11 @@ namespace BookshelfBL.Models
         public ReviewModel(UserModel user, BookModel book, int storyR, int characterR, int writingR,
                             int originalityR,  bool spoiler, int visibility, string writtenreview = "")
         {
+            RatingCheck(storyR);
+            RatingCheck(characterR);
+            RatingCheck(writingR);
+            RatingCheck(originalityR);
+
             User = user;
             Book = book;
             StoryRating = storyR;
@@ -41,6 +46,19 @@ namespace BookshelfBL.Models
             Date = DateTime.UtcNow;
             WrittenReview = writtenreview;
             OverallRating = GetOverallRating(storyR, characterR, writingR, originalityR);
+        }
+
+        private void RatingCheck(int rating)
+        {
+            if (rating < 0 || rating > 5)
+            {
+                throw new InvalidOperationException("Rating must be between 1 and 5");
+            }
+
+            if (rating == 0)
+            {
+                throw new InvalidOperationException("Rating cannot be empty");
+            }
         }
 
     }

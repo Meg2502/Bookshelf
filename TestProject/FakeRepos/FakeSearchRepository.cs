@@ -1,5 +1,4 @@
-﻿using BookshelfDAL.Author;
-using BookshelfDAL.DTO;
+﻿using BookshelfDAL.DTO;
 using BookshelfDAL.Interfaces;
 using System;
 using System.Collections.Generic;
@@ -21,13 +20,18 @@ namespace TestProject.FakeRepos
                 .ToList();
         }
 
-        public List<AuthorDTO> GetAuthorSearchResults(string searchstring)
+        public (List<BookDTO>, List<AuthorDTO>) GetSearchResults(string searchstring)
         {
-            return Authors
-                .Where(author => author.Name.Contains(
-                    searchstring,
-                    StringComparison.OrdinalIgnoreCase))
+            if (string.IsNullOrWhiteSpace(searchstring))
+            {
+                return (new List<BookDTO>(), new List<AuthorDTO>());
+            }
+
+            var authorResults = Authors
+                .Where(author => author.Name.Contains(searchstring, StringComparison.OrdinalIgnoreCase))
                 .ToList();
+
+            return (GetBookSearchResults(searchstring), authorResults);
         }
     }
 }

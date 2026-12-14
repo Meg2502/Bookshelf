@@ -52,9 +52,9 @@ namespace BookshelfBL.Helpers.Mappers
 
         internal static BookDTO MapToDTO (BookModel book)
         {
-       
             BookDTO dto = new BookDTO()
             {
+                Id = book.Id,
                 Title = book.Title,
                 Author = AuthorMapper.MapToDTO(book.Author),
                 Description = book.Description,

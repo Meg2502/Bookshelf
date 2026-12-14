@@ -19,18 +19,7 @@ namespace BookshelfBL.Services
             _reviewRepository = reviewrepo;
         }
 
-        private void RatingCheck (int rating)
-        {
-            if (rating < 0 || rating > 5)
-            {
-                throw new InvalidOperationException("Rating must be between 1 and 5");
-            }
-
-            if (rating == 0)
-            {
-                throw new InvalidOperationException("Rating cannot be empty");
-            }
-        }
+    
 
         public void CreateReview(ReviewModel review)
         {
@@ -49,10 +38,6 @@ namespace BookshelfBL.Services
                 throw new InvalidOperationException("Review needs to be coupled to a book");
             }
 
-            RatingCheck(review.StoryRating);
-            RatingCheck(review.CharacterRating);
-            RatingCheck(review.WritingRating);
-            RatingCheck(review.OriginalityRating);
 
             ReviewDTO dto = new ReviewDTO()
             {

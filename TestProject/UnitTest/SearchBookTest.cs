@@ -18,19 +18,11 @@ namespace TestProject.UnitTest
         [DataRow("Alchemist")]
         [DataRow("Paulo")]
         [DataRow("Coehlo")]
-        public void EnterNameorTitle_Search_ShowResults(string searchString)
-      
+        public void EnterNameorTitle_Search_ShowResults(string searchString)    
         {
             //Arrange
             FakeSearchRepository repo = new FakeSearchRepository();
             SearchService service = new SearchService(repo);
-
-            repo.Books.Add(new BookDTO
-            {
-                Id = 1,
-                Title = "The Alchemist",
-                AuthorName = "Paulo Coehlo"
-            });
 
             repo.Authors.Add(new AuthorDTO
             {
@@ -39,17 +31,29 @@ namespace TestProject.UnitTest
                 Birthdate = new DateOnly(1959, 11, 1)
             });
 
+            repo.Books.Add(new BookDTO
+            {
+                Id = 1,
+                Title = "The Alchemist",
+                Author = new AuthorDTO
+                {
+                    Id = 1,
+                    Name = "Paulo Coehlo",
+                    Birthdate = new DateOnly(1959, 11, 1)
+                }
+            });
+
             //act
             SearchResult result = service.GetSearchResults(searchString);
 
 
             //Assert
-            foreach (BookSearchModel book in result.Books)
+            foreach (BookModel book in result.Books)
             { 
                 StringAssert.Contains(book.Title.ToUpper(), searchString.ToUpper());
             }
 
-            foreach (AuthorSearchModel author in result.Authors)
+            foreach (AuthorModel author in result.Authors)
             {
                 StringAssert.Contains(author.Name.ToUpper(), searchString.ToUpper());
             }
@@ -72,12 +76,12 @@ namespace TestProject.UnitTest
 
 
             //Assert
-            foreach (BookSearchModel book in result.Books)
+            foreach (BookModel book in result.Books)
             {
                 StringAssert.Contains(book.Title.ToUpper(), searchString.ToUpper());
             }
 
-            foreach (AuthorSearchModel author in result.Authors)
+            foreach (AuthorModel author in result.Authors)
             {
                 StringAssert.Contains(author.Name.ToUpper(), searchString.ToUpper());
             }
@@ -98,7 +102,12 @@ namespace TestProject.UnitTest
             {
                 Id = 1,
                 Title = "The Alchemist",
-                AuthorName = "Paulo Coehlo"
+                Author = new AuthorDTO
+                {
+                    Id = 1,
+                    Name = "Paulo Coehlo",
+                    Birthdate = new DateOnly(1959, 11, 1)
+                }
             });
 
             authorRepository.Authors.Add(new AuthorDTO
@@ -116,12 +125,12 @@ namespace TestProject.UnitTest
 
 
             //Assert
-            foreach (BookSearchModel book in result.Books)
+            foreach (BookModel book in result.Books)
             {
                 StringAssert.Contains(book.Title.ToUpper(), searchString.ToUpper());
             }
 
-            foreach (AuthorSearchModel author in result.Authors)
+            foreach (AuthorModel author in result.Authors)
             {
                 StringAssert.Contains(author.Name.ToUpper(), searchString.ToUpper());
             }

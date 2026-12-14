@@ -19,11 +19,10 @@ namespace TestProject.UnitTest
             FakeBookRepository repository = new FakeBookRepository();
             BookService service = new BookService(repository);
 
-            List<Genre> bookgenre = new List<Genre>() { Genre.Fiction};
-            
+            List<Genre> bookgenre = new List<Genre>() { Genre.Fiction };
+            List<int> bookgenrebyint = new List<int>() { 2 };
 
-            BookModel book = new BookModel("The Alchemist", 1, bookgenre, "Test", new DateOnly(1988, 1, 1), "HarperTorch");
- 
+            CreateBookModel book = new CreateBookModel("The Alchemist", 1, bookgenre, "Test", new DateOnly(1988, 1, 1), "HarperTorch");
             
             //Act - Subject of test
             BookDTO result = service.CreateBook(book);
@@ -36,13 +35,11 @@ namespace TestProject.UnitTest
 
             Assert.AreSame(result, savedBook);
             Assert.AreEquivalent(book.Title, savedBook.Title);
-            Assert.AreEquivalent(book.AuthorID, savedBook.AuthorId);
+            Assert.AreEquivalent(book.AuthorId, savedBook.AuthorId);
+            Assert.AreSequenceEqual(bookgenrebyint, savedBook.BookGenre);
             Assert.AreEquivalent(book.Description, savedBook.Description);
             Assert.AreEquivalent(book.ReleaseDate, savedBook.ReleaseDate);
             Assert.AreEquivalent(book.Publisher, savedBook.Publisher);
-            CollectionAssert.AreEquivalent(
-                new[] { (int)Genre.Fiction },
-                savedBook.BookGenre.ToArray());
         }
 
         [TestMethod]
@@ -54,16 +51,14 @@ namespace TestProject.UnitTest
 
             List<Genre> bookgenre = new List<Genre>() { Genre.Fiction };
 
-            BookModel book = new BookModel(
-                "", 1, bookgenre, "Test",
-                new DateOnly(1988, 1, 1), "HarperTorch");
-
             // Act
             InvalidOperationException exception = Assert.Throws<InvalidOperationException>(
-                () => service.CreateBook(book));
-
+                () => service.CreateBook(new CreateBookModel(
+                    "", 1, bookgenre, "Test",
+                    new DateOnly(1988, 1, 1), "HarperTorch")));
 
             // Assert
+            Assert.AreEqual("Please fill in book title", exception.Message);
             Assert.IsFalse(repository.AddWasCalled);
             Assert.AreEqual(0, repository.Books.Count); //niet toegevoegd aan systeem check
         }
@@ -77,15 +72,14 @@ namespace TestProject.UnitTest
 
             List<Genre> bookgenre = new List<Genre>() { Genre.Fiction };
 
-            BookModel book = new BookModel(
-                "The Alchemist", 0, bookgenre, "Test",
-                new DateOnly(1988, 1, 1), "HarperTorch");
-
             // Act
             InvalidOperationException exception = Assert.Throws<InvalidOperationException>(
-                () => service.CreateBook(book));
+                () => service.CreateBook(new CreateBookModel(
+                    "The Alchemist", 0, bookgenre, "Test",
+                    new DateOnly(1988, 1, 1), "HarperTorch")));
 
             // Assert
+            Assert.AreEqual("Please select an author", exception.Message);
             Assert.IsFalse(repository.AddWasCalled);
             Assert.AreEqual(0, repository.Books.Count);
         }
@@ -101,7 +95,7 @@ namespace TestProject.UnitTest
 
             List<Genre> bookgenre = new List<Genre>() { Genre.Fiction };
 
-            BookModel book = new BookModel(
+            CreateBookModel book = new CreateBookModel(
                 "The Alchemist", 1, bookgenre, "Test",
                 new DateOnly(1988, 1, 1), "HarperTorch");
 
@@ -112,7 +106,6 @@ namespace TestProject.UnitTest
                 () => service.CreateBook(book));
 
             // Assert
-            
             Assert.AreEqual(1, repository.Books.Count);
         }
 
