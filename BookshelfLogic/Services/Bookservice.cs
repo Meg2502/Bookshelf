@@ -22,8 +22,6 @@ namespace BookshelfBL.Services
 
         public BookDTO CreateBook(CreateBookModel book)
         {
-            
-
             if (book.BookGenre.Count == 0)
             {
                 book.BookGenre.Add(Genre.Unknown);

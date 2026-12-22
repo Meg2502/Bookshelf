@@ -55,11 +55,59 @@ namespace BookshelfDAL.Repos
             }
         }
 
-        //public List<ReviewDTO> GetAllUserReviews(int userid)
-        //{
-        //    using (SqlConnection connection = new SqlConnection(DBConnection.DBConnectionString))
-        //    {
-        //        List<ReviewDTO> userreviews = new List<ReviewDTO>();
+        public List<ReviewDTO> GetAllUserReviews(int userid)
+        {
+            using (SqlConnection connection = new SqlConnection(DBConnection.DBConnectionString))
+            {
+                List<ReviewDTO> userreviews = new List<ReviewDTO>();
+
+                connection.Open();
+                SqlCommand command = new SqlCommand("SELECT r.userid, r.bookid, r.storyrating, r.characterrating," +
+                   " r.writingrating, r.originalityrating, r.overallrating," +
+                   " r.writtenreview, r.spoiler, r.visibility, r.date," +
+                   " b.title, b.authorid, b.releasedate, b.description," +
+                   " b.publisher, b.rating," +
+                   " a.name, a.birthdate, a.gender, a.biography," +
+                   " g.genreid" +
+                   " FROM review AS r" +
+                   " INNER JOIN book AS b ON r.bookid = b.bookid" +
+                   " INNER JOIN author AS a ON b.authorid = a.authorid" +
+                   " LEFT JOIN book_genre AS g ON b.bookid = g.bookid" +
+                   " WHERE r.userid = @userid" +
+                   " ORDER BY r.bookid", connection);
+
+                command.Parameters.Add("@userid", System.Data.SqlDbType.Int).Value = userid;
+
+                using (SqlDataReader reader = command.ExecuteReader())
+                {
+                    ReviewDTO? currentReview = null;        //nodig want anders voor elke genre haalt ie een op
+
+                    while (reader.Read())
+                    {
+                        int bookId = reader.GetInt32(1);
+
+                        if (currentReview == null || currentReview.Book.Id != bookId)   //hier check ie zodat er maar 1 review voor elke word aangemaakt
+                        {
+                            AuthorDTO bookauthor = new AuthorDTO
+                            {
+                                Id = reader.GetInt32(12),
+                                Name = reader.GetString(17),
+                                Birthdate = DateOnly.FromDateTime(reader.GetDateTime(18)),
+                                Gender = reader.IsDBNull(19) ? null : reader.GetInt32(19),
+                                Biography = reader.IsDBNull(20) ? null : reader.GetString(20)
+                            };
+
+                            BookDTO book = new BookDTO
+                            {
+                                Id = bookId,
+                                Title = reader.GetString(11),
+                                Author = bookauthor,
+                                BookGenre = new List<int>(),
+                                ReleaseDate = DateOnly.FromDateTime(reader.GetDateTime(13)),
+                                Description = reader.GetString(14),
+                                Publisher = reader.GetString(15),
+                                Rating = reader.GetInt32(16)
+                            };
 
         //        connection.Open();
         //        SqlCommand command = new SqlCommand("SELECT review.userid, bookid, storyrating, characterrating, writingrating, originalityrating, " +
