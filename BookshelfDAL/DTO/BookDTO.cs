@@ -18,8 +18,10 @@ namespace BookshelfDAL.DTO
         public DateOnly? ReleaseDate { get; set; }
         public string? Publisher { get; set; }
         public int Rating { get; set; }
+        public int? SeriesId { get;  set; }
+        public int? SeriesNumber { get;  set; }
 
-        
+
 
     }
 }

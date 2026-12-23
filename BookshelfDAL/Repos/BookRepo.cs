@@ -144,7 +144,7 @@ namespace BookshelfDAL.Repos
 
                 using SqlCommand command = new SqlCommand(@"
             SELECT b.bookid, b.title, b.authorid, b.releasedate,
-                   b.description, b.publisher, b.rating,
+                   b.description, b.publisher, b.rating, b.seriesid, b.seriesnumber
                    a.authorid, a.name, a.birthdate, a.gender, a.biography,
                    g.genreid, s.subjectid, s.name
             FROM book AS b
@@ -165,11 +165,11 @@ namespace BookshelfDAL.Repos
 
                 AuthorDTO bookauthor = new AuthorDTO
                 {
-                    Id = reader.GetInt32(7),
-                    Name = reader.GetString(8),
-                    Birthdate = DateOnly.FromDateTime(reader.GetDateTime(9)),
-                    Gender = reader.IsDBNull(10) ? null : reader.GetInt32(10),
-                    Biography = reader.IsDBNull(11) ? null : reader.GetString(11)
+                    Id = reader.GetInt32(9),
+                    Name = reader.GetString(10),
+                    Birthdate = DateOnly.FromDateTime(reader.GetDateTime(11)),
+                    Gender = reader.IsDBNull(12) ? null : reader.GetInt32(12),
+                    Biography = reader.IsDBNull(13) ? null : reader.GetString(13)
                 };
 
                 BookDTO book = new BookDTO
@@ -182,14 +182,16 @@ namespace BookshelfDAL.Repos
                     ReleaseDate = DateOnly.FromDateTime(reader.GetDateTime(3)),
                     Description = reader.GetString(4),
                     Publisher = reader.GetString(5),
-                    Rating = reader.GetInt32(6)
+                    Rating = reader.GetInt32(6),
+                    SeriesId = reader.IsDBNull(7) ? null : reader.GetInt32(7),
+                    SeriesNumber = reader.IsDBNull(8) ? null : reader.GetInt32(8)
                 };
 
                 do
                 {
-                    if (!reader.IsDBNull(12))
+                    if (!reader.IsDBNull(14))
                     {
-                        int genreId = reader.GetInt32(12);
+                        int genreId = reader.GetInt32(14);
 
                         if (!book.BookGenre.Contains(genreId))
                         {
@@ -197,16 +199,16 @@ namespace BookshelfDAL.Repos
                         }
                     }
 
-                    if (!reader.IsDBNull(13))
+                    if (!reader.IsDBNull(15))
                     {
-                        int subjectId = reader.GetInt32(13);
+                        int subjectId = reader.GetInt32(15);
 
                         if (!book.BookSubjects.Any(s => s.Id == subjectId))
                         {
                             SubjectDTO subject = new SubjectDTO
                             {
                                 Id = subjectId,
-                                Name = reader.GetString(14)
+                                Name = reader.GetString(16)
                             };
 
                             book.BookSubjects.Add(subject);

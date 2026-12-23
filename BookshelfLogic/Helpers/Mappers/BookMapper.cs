@@ -43,7 +43,7 @@ namespace BookshelfBL.Helpers.Mappers
             AuthorModel Author = AuthorMapper.MapToBusiness(dto.Author);
 
             //dan hier maak je een nieuw object ervan aan met de data uit de dto (dto.data)
-            BookModel book = new BookModel(dto.Id, dto.Title, Author, genres, dto.Description, dto.ReleaseDate, dto.Publisher, subjects);
+            BookModel book = new BookModel(dto.Id, dto.Title, Author, genres, dto.Description, dto.ReleaseDate, dto.Publisher, subjects, dto.SeriesId, dto.SeriesNumber);
 
             return book;
         }
@@ -69,6 +69,8 @@ namespace BookshelfBL.Helpers.Mappers
                 Description = book.Description,
                 ReleaseDate = book.ReleaseDate,
                 Publisher = book.Publisher,
+                SeriesId = book.SeriesId,
+                SeriesNumber = book.SeriesNumber,
                 Rating = 0
             };
 
