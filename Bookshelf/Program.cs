@@ -12,9 +12,12 @@ builder.Services.AddScoped<IBookRepo, BookRepo>();
 builder.Services.AddScoped<ISearchRepo, SearchRepo>();
 builder.Services.AddScoped<IReviewRepo, ReviewRepo>();
 builder.Services.AddScoped<IAuthorRepo, AuthorRepo>();
+builder.Services.AddScoped<ISubjectRepo, SubjectRepo>();
+builder.Services.AddScoped<UserService>();
 builder.Services.AddScoped<SearchService>();
 builder.Services.AddScoped<BookService>();
 builder.Services.AddScoped<ReviewService>();
+builder.Services.AddScoped<AuthorService>();
 
 var app = builder.Build();
 

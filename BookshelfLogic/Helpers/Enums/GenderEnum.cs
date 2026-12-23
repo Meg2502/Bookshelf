@@ -3,7 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace BookshelfBL
+namespace BookshelfBL.Helpers.Enums
 {
     public enum GenderEnum
     {

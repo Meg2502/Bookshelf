@@ -9,7 +9,7 @@ namespace BookshelfBL.Models
     public class ReviewModel
     {
         
-        public UserModel User { get; private set; }
+        public int UserId { get; private set; }
         public BookModel Book { get; private set; }
         public int StoryRating { get; private set; }
         public int CharacterRating { get; private set; }
@@ -27,7 +27,7 @@ namespace BookshelfBL.Models
             return OverallRating;
         }
 
-        public ReviewModel(UserModel user, BookModel book, int storyR, int characterR, int writingR,
+        public ReviewModel(int userid, BookModel book, int storyR, int characterR, int writingR,
                             int originalityR,  bool spoiler, int visibility, string writtenreview = "")
         {
             RatingCheck(storyR);
@@ -35,7 +35,7 @@ namespace BookshelfBL.Models
             RatingCheck(writingR);
             RatingCheck(originalityR);
 
-            User = user;
+            UserId = userid;
             Book = book;
             StoryRating = storyR;
             CharacterRating = characterR;

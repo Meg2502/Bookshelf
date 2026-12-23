@@ -17,6 +17,7 @@ namespace BookshelfBL.Services
         {
             _repo = repo;
         }
+
         public SearchResult GetSearchResults(string searchstring)
         {
             List<BookModel> bookresults = new List<BookModel>();
@@ -39,8 +40,17 @@ namespace BookshelfBL.Services
                     }
                 }
 
+                List<SubjectModel> subjects = new List<SubjectModel>();
+                if (dto.BookSubjects != null)
+                {
+                    foreach (SubjectDTO subject in dto.BookSubjects)
+                    {
+                        subjects.Add(SubjectMapper.MapToBusiness(subject));
+                    }
+                }
+
                 AuthorModel Author = AuthorMapper.MapToBusiness(dto.Author);
-                bookresults.Add(new BookModel(dto.Id, dto.Title, Author, genres, dto.Description, dto.ReleaseDate, dto.Publisher));
+                bookresults.Add(new BookModel(dto.Id, dto.Title, Author, genres, dto.Description, dto.ReleaseDate, dto.Publisher, subjects));
 
             }
 
@@ -69,9 +79,18 @@ namespace BookshelfBL.Services
                     }
                 }
 
+                List<SubjectModel> subjects = new List<SubjectModel>();
+                if (dto.BookSubjects != null)
+                {
+                    foreach (SubjectDTO subject in dto.BookSubjects)
+                    {
+                        subjects.Add(SubjectMapper.MapToBusiness(subject));
+                    }
+                }
+
                 AuthorModel Author = AuthorMapper.MapToBusiness(dto.Author);
 
-                bookresults.Add(new BookModel(dto.Id, dto.Title, Author, genres, dto.Description, dto.ReleaseDate, dto.Publisher));
+                bookresults.Add(new BookModel(dto.Id, dto.Title, Author, genres, dto.Description, dto.ReleaseDate, dto.Publisher, subjects));
             }
             return bookresults;
         }

@@ -15,7 +15,7 @@ namespace BookshelfDAL.Repos
         {
             using (SqlConnection connection = new SqlConnection(DBConnection.DBConnectionString))
             {
-                int UserId = dto.User.Id;
+                int UserId = dto.UserId;
                 int BookId = dto.Book.Id;
                 connection.Open();
                 SqlCommand command = new SqlCommand(
@@ -73,6 +73,8 @@ namespace BookshelfDAL.Repos
                    " INNER JOIN book AS b ON r.bookid = b.bookid" +
                    " INNER JOIN author AS a ON b.authorid = a.authorid" +
                    " LEFT JOIN book_genre AS g ON b.bookid = g.bookid" +
+                   " LEFT JOIN book_subject AS s ON b.bookid = s.bookid" +
+                   " LEFT JOIN subject AS s ON bs.subjectid = s.subjectid" +
                    " WHERE r.userid = @userid" +
                    " ORDER BY r.bookid", connection);
 
@@ -109,35 +111,49 @@ namespace BookshelfDAL.Repos
                                 Rating = reader.GetInt32(16)
                             };
 
-        //        connection.Open();
-        //        SqlCommand command = new SqlCommand("SELECT review.userid, bookid, storyrating, characterrating, writingrating, originalityrating, " +
-        //            "overallrating, writtenreview, spoiler, visibility, date) FROM review  WHERE review.userid LIKE @userid", connection);
+                            currentReview = new ReviewDTO
+                            {
+                                UserId = reader.GetInt32(0),
+                                Book = book,
+                                StoryRating = reader.GetInt32(2),
+                                CharacterRating = reader.GetInt32(3),
+                                WritingRating = reader.GetInt32(4),
+                                OriginalityRating = reader.GetInt32(5),
+                                OverallRating = reader.GetDecimal(6),
+                                WrittenReview = reader.IsDBNull(7) ? string.Empty : reader.GetString(7),
+                                Spoiler = reader.GetBoolean(8),
+                                Visibility = reader.GetInt32(9),
+                                Date = reader.GetDateTime(10)
+                            };
 
+                            userreviews.Add(currentReview);
+                        }
 
-        //        using (SqlDataReader reader = command.ExecuteReader())
-        //        {
-        //            while (reader.Read())
-        //            {
-        //                ReviewDTO review = new ReviewDTO
-        //                {
-        //                    User = reader.GetInt32(0), //todo
-        //                    Book = reader.GetInt32(1), //todo
-        //                    StoryRating = reader.GetInt32(2),
-        //                    CharacterRating = reader.GetInt32(3),
-        //                    WritingRating = reader.GetInt32(4),
-        //                    OriginalityRating = reader.GetInt32(5),
-        //                    OverallRating = reader.GetDecimal(6),
-        //                    WrittenReview = reader.IsDBNull(7) ? string.Empty : reader.GetString(7),
-        //                    Spoiler = reader.GetBoolean(8),
-        //                    Visibility = reader.GetInt32(9),
-        //                    Date = reader.GetDateTime(10)
-        //                };
-        //                userreviews.Add(review);
-        //            }
-        //        }
-        //        return userreviews;
-        //    }
-        //}
+                        if (!reader.IsDBNull(21))
+                        {
+                            currentReview.Book.BookGenre.Add(reader.GetInt32(21));
+                        }
+
+                        if (!reader.IsDBNull(22))
+                        {
+                            int subjectId = reader.GetInt32(22);
+
+                            if (!currentReview.Book.BookSubjects.Any(s => s.Id == subjectId))
+                            {
+                                SubjectDTO subject = new SubjectDTO
+                                {
+                                    Id = subjectId,
+                                    Name = reader.GetString(23)
+                                };
+
+                                currentReview.Book.BookSubjects.Add(subject);
+                            }
+                        }
+                    }
+                }
+                return userreviews;
+            }
+        }
     }
     
 }

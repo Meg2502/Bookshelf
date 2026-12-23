@@ -14,10 +14,12 @@ namespace BookshelfBL.Services
     public class BookService
     {
         private readonly IBookRepo _bookRepository;
+        private readonly ISubjectRepo _subjectRepository;
       
-        public BookService(IBookRepo bookRepository)
+        public BookService(IBookRepo bookRepository, ISubjectRepo subjectRepository)
         {
             _bookRepository = bookRepository;
+            _subjectRepository = subjectRepository;
         }
 
         public BookDTO CreateBook(CreateBookModel book)
@@ -72,6 +74,13 @@ namespace BookshelfBL.Services
         {
 
         }
+
+        public List<SubjectModel> GetAllSubjects()
+        {
+            List<SubjectDTO> dtos = _subjectRepository.GetAllSubjects();
+            return SubjectMapper.MapToBusinessList(dtos);
+        }
+
 
         //public List<BookModel> GetAllBooksForSearch()
         //{

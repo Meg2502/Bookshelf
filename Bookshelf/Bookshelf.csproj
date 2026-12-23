@@ -5,6 +5,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <UserSecretsId>864d47cd-88c7-4fbd-a8f6-abddfa965c23</UserSecretsId>
+    <Configurations>Debug;Release;HTTPS</Configurations>
   </PropertyGroup>
 
   <ItemGroup>

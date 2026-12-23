@@ -12,6 +12,7 @@ namespace BookshelfDAL.DTO
         public AuthorDTO Author { get; set; }   //bookmodel
         public int AuthorId { get; set; }       //createbookmodel
         public List<int> BookGenre { get; set; } = new List<int>();
+        public List<SubjectDTO> BookSubjects { get; set; } = new List<SubjectDTO>();
 
         public string? Description { get; set; }
         public DateOnly? ReleaseDate { get; set; }

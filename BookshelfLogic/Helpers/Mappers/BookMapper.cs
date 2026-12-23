@@ -31,10 +31,19 @@ namespace BookshelfBL.Helpers.Mappers
                 }
             }
 
+            List<SubjectModel> subjects = new List<SubjectModel>();
+            if (dto.BookSubjects != null)
+            {
+                foreach (SubjectDTO subject in dto.BookSubjects)
+                {
+                    subjects.Add(SubjectMapper.MapToBusiness(subject));
+                }
+            }
+
             AuthorModel Author = AuthorMapper.MapToBusiness(dto.Author);
 
             //dan hier maak je een nieuw object ervan aan met de data uit de dto (dto.data)
-            BookModel book = new BookModel(dto.Id, dto.Title, Author, genres, dto.Description, dto.ReleaseDate, dto.Publisher);
+            BookModel book = new BookModel(dto.Id, dto.Title, Author, genres, dto.Description, dto.ReleaseDate, dto.Publisher, subjects);
 
             return book;
         }
@@ -66,6 +75,11 @@ namespace BookshelfBL.Helpers.Mappers
             foreach (Genre genre in book.BookGenre)
             {
                 dto.BookGenre.Add((int)genre);
+            }
+
+            foreach (SubjectModel subject in book.BookSubjects)
+            {
+                dto.BookSubjects.Add(SubjectMapper.MapToDTO(subject));
             }
 
             return dto;

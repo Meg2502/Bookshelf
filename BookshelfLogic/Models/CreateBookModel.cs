@@ -15,12 +15,13 @@ namespace BookshelfBL.Models
         public DateOnly? ReleaseDate { get; private set; }
         public string Publisher { get; private set; }
         public decimal Rating { get; private set; }
+        public List<SubjectModel> BookSubjects { get; private set; }
 
 
         //TODO image
 
         public CreateBookModel(string title, int authorid, List<Genre> bookgenre,
-                           string? description, DateOnly? releasedate, string publisher)
+                           string? description, DateOnly? releasedate, string publisher, List<SubjectModel> booksubjects)
         {
             Title = title;
             AuthorId = authorid;
@@ -28,6 +29,7 @@ namespace BookshelfBL.Models
             Description = description;
             Publisher = publisher;
             Rating = 0;
+            BookSubjects = booksubjects;
 
             if (string.IsNullOrWhiteSpace(Title))
             {

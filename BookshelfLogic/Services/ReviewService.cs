@@ -23,12 +23,12 @@ namespace BookshelfBL.Services
 
         public void CreateReview(ReviewModel review)
         {
-            if (_reviewRepository.ReviewExists(review.Book.Id, review.User.Id))
+            if (_reviewRepository.ReviewExists(review.Book.Id, review.UserId))
             {
                 throw new InvalidOperationException("You can only write one review per book");
             }
 
-            if (review.User.Id < 0)
+            if (review.UserId < 0)
             {
                 throw new InvalidOperationException("Review needs to be coupled to a user");
             }
@@ -41,7 +41,7 @@ namespace BookshelfBL.Services
 
             ReviewDTO dto = new ReviewDTO()
             {
-                User = UserMapper.MapToDTO(review.User),
+                UserId = review.UserId,
                 Book = BookMapper.MapToDTO(review.Book),
                 StoryRating = review.StoryRating,
                 CharacterRating = review.CharacterRating,

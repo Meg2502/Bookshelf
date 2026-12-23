@@ -47,7 +47,16 @@ namespace BookshelfDAL.Repos
                     genreCommand.Parameters.AddWithValue("@genreid", genreId);
                     genreCommand.ExecuteNonQuery();
                 }
-                
+
+                foreach (SubjectDTO subject in dto.BookSubjects)
+                {
+                    SqlCommand subjectCommand = new SqlCommand(
+                        "INSERT INTO book_subject(bookid, subjectid) VALUES (@bookid, @subjectid)", connection);
+                    subjectCommand.Parameters.AddWithValue("@bookid", bookid);
+                    subjectCommand.Parameters.AddWithValue("@subjectid", subject.Id);
+                    subjectCommand.ExecuteNonQuery();
+                }
+
                 return bookid;
             }
         }
@@ -69,63 +78,63 @@ namespace BookshelfDAL.Repos
             }
         }
 
-        public List<BookDTO> GetAllBooks()      //todo inner join, method not needed at the moment, look in searchrepo for improving
-        {
-            using (SqlConnection connection = new SqlConnection(DBConnection.DBConnectionString))
-            {
-                connection.Open();
+        //public List<BookDTO> GetAllBooks()      //todo inner join, method not needed at the moment, look in searchrepo for improving
+        //{
+        //    using (SqlConnection connection = new SqlConnection(DBConnection.DBConnectionString))
+        //    {
+        //        connection.Open();
 
-                List<BookDTO> books = new List<BookDTO>();
+        //        List<BookDTO> books = new List<BookDTO>();
 
-                SqlCommand command = new SqlCommand(
-                    "SELECT title, authorid, releasedate, description, publisher, rating FROM book", connection);
-                SqlDataReader reader = command.ExecuteReader();
-                while (reader.Read())
-                {
-                    int currentId = reader.GetInt32(0);
+        //        SqlCommand command = new SqlCommand(
+        //            "SELECT title, authorid, releasedate, description, publisher, rating FROM book", connection);
+        //        SqlDataReader reader = command.ExecuteReader();
+        //        while (reader.Read())
+        //        {
+        //            int currentId = reader.GetInt32(0);
 
-                    // 1. Check if the book is already in our list
-                    BookDTO book = books.FirstOrDefault(a => a.Id == currentId);
+        //            // 1. Check if the book is already in our list
+        //            BookDTO book = books.FirstOrDefault(a => a.Id == currentId);
 
-                    // 2. If it doesn't exist, create it and add it to the list
-                    if (book == null)
-                    {
-                        int authorid = reader.GetInt32(2);
-                        AuthorDTO authorDTO = _authorRepo.GetOneAuthorFromDB(authorid);
+        //            // 2. If it doesn't exist, create it and add it to the list
+        //            if (book == null)
+        //            {
+        //                int authorid = reader.GetInt32(2);
+        //                AuthorDTO authorDTO = _authorRepo.GetOneAuthorFromDB(authorid);
 
-                        book = new BookDTO
-                        {
-                            Id = currentId,
-                            Title = reader.GetString(1),
-                            Author = authorDTO,
-                            BookGenre = new List<int>(),
-                            ReleaseDate = DateOnly.FromDateTime(reader.GetDateTime(3)),
-                            Description = reader.GetString(4),
-                            Publisher = reader.GetString(5),
-                            Rating = reader.GetInt32(6),
-                        };
-                        books.Add(book);
-                    }
+        //                book = new BookDTO
+        //                {
+        //                    Id = currentId,
+        //                    Title = reader.GetString(1),
+        //                    Author = authorDTO,
+        //                    BookGenre = new List<int>(),
+        //                    ReleaseDate = DateOnly.FromDateTime(reader.GetDateTime(3)),
+        //                    Description = reader.GetString(4),
+        //                    Publisher = reader.GetString(5),
+        //                    Rating = reader.GetInt32(6),
+        //                };
+        //                books.Add(book);
+        //            }
 
-                    using (SqlCommand genreCommand = new SqlCommand(
-                        @"SELECT genreid from book_genre 
-                            WHERE bookid =@bookid", connection))
-                    {
-                        genreCommand.Parameters.Add("@bookid", System.Data.SqlDbType.Int).Value = book.Id;
+        //            using (SqlCommand genreCommand = new SqlCommand(
+        //                @"SELECT genreid from book_genre 
+        //                    WHERE bookid =@bookid", connection))
+        //            {
+        //                genreCommand.Parameters.Add("@bookid", System.Data.SqlDbType.Int).Value = book.Id;
 
-                        SqlDataReader genreReader = command.ExecuteReader();
-                        while (genreReader.Read())
-                        {
-                            book.BookGenre.Add(genreReader.GetInt32(0));
-                        }
-                    }
-                }
-                reader.Close();
-                connection.Close();
+        //                SqlDataReader genreReader = command.ExecuteReader();
+        //                while (genreReader.Read())
+        //                {
+        //                    book.BookGenre.Add(genreReader.GetInt32(0));
+        //                }
+        //            }
+        //        }
+        //        reader.Close();
+        //        connection.Close();
 
-                return books;
-            }
-        }
+        //        return books;
+        //    }
+        //}
 
         public BookDTO GetOneBook(int bookId)
         {
@@ -137,10 +146,12 @@ namespace BookshelfDAL.Repos
             SELECT b.bookid, b.title, b.authorid, b.releasedate,
                    b.description, b.publisher, b.rating,
                    a.authorid, a.name, a.birthdate, a.gender, a.biography,
-                   g.genreid
+                   g.genreid, s.subjectid, s.name
             FROM book AS b
             INNER JOIN author AS a ON b.authorid = a.authorid
             LEFT JOIN book_genre AS g ON b.bookid = g.bookid
+            LEFT JOIN book_subject AS bs ON b.bookid = bs.bookid
+            LEFT JOIN subject AS s ON bs.subjectid = s.subjectid
             WHERE b.bookid = @bookid", connection);
 
                 command.Parameters.Add("@bookid", System.Data.SqlDbType.Int).Value = bookId;
@@ -158,7 +169,7 @@ namespace BookshelfDAL.Repos
                     Name = reader.GetString(8),
                     Birthdate = DateOnly.FromDateTime(reader.GetDateTime(9)),
                     Gender = reader.IsDBNull(10) ? null : reader.GetInt32(10),
-                    Biography = reader.IsDBNull(11) ? null : reader.GetString(11),
+                    Biography = reader.IsDBNull(11) ? null : reader.GetString(11)
                 };
 
                 BookDTO book = new BookDTO
@@ -167,17 +178,39 @@ namespace BookshelfDAL.Repos
                     Title = reader.GetString(1),
                     Author = bookauthor,
                     BookGenre = new List<int>(),
+                    BookSubjects = new List<SubjectDTO>(),
                     ReleaseDate = DateOnly.FromDateTime(reader.GetDateTime(3)),
                     Description = reader.GetString(4),
                     Publisher = reader.GetString(5),
-                    Rating = reader.GetInt32(6),
+                    Rating = reader.GetInt32(6)
                 };
 
                 do
                 {
                     if (!reader.IsDBNull(12))
                     {
-                        book.BookGenre.Add(reader.GetInt32(12));
+                        int genreId = reader.GetInt32(12);
+
+                        if (!book.BookGenre.Contains(genreId))
+                        {
+                            book.BookGenre.Add(genreId);
+                        }
+                    }
+
+                    if (!reader.IsDBNull(13))
+                    {
+                        int subjectId = reader.GetInt32(13);
+
+                        if (!book.BookSubjects.Any(s => s.Id == subjectId))
+                        {
+                            SubjectDTO subject = new SubjectDTO
+                            {
+                                Id = subjectId,
+                                Name = reader.GetString(14)
+                            };
+
+                            book.BookSubjects.Add(subject);
+                        }
                     }
                 }
                 while (reader.Read());

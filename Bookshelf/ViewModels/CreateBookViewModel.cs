@@ -24,6 +24,8 @@ namespace Bookshelf.ViewModels
 
         public DateOnly? ReleaseDate { get; set; }
         public string? Publisher { get; set; }
+        public List<SubjectModel> BookSubjects { get; set; } = new();
+        public List<SubjectModel> SelectedSubjects { get; set; } = new();
 
         //TODO image
 

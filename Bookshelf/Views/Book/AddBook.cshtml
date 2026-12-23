@@ -22,7 +22,7 @@
                     {
                         <option value="@author.Id">@author.Name, @author.Birthdate  </option>
                     }
-        <span asp-validation-for="AuthorId"></span>
+        <span asp-validation-for="AuthorId"></span> 
         </select>
         
      </div>
@@ -65,7 +65,43 @@
         <input asp-for="Publisher"/>
     </div>
 
-    <div>
+    <div class="mb-3">
+        <label asp-for="SelectedSubjects" class="form-label">
+            Subjects:
+        </label>
+
+        <select asp-for="SelectedSubjects"
+                id="subjects"
+                multiple
+                class="form-select">
+
+            @foreach (var subject in Model.BookSubjects)
+            {
+                <option value="@subject.Id">@subject.Name</option>
+            }
+
+        </select>
+
+        <span asp-validation-for="SelectedSubjects"
+              class="text-danger"></span>
+    </div>
+    
         <button type="submit">Add Book</button>
     </div>
 </form>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/tom-select@2.4.3/dist/js/tom-select.complete.min.js"></script>
+
+    <script>
+        new TomSelect("#subjects", {
+            plugins: ['remove_button'],
+            create: false,
+            maxItems: null,
+            placeholder: "Search and select subjects...",
+            closeAfterSelect: false,
+            hideSelected: true,
+            searchField: ['text']
+        });
+    </script>
+}

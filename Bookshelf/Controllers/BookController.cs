@@ -13,10 +13,10 @@ namespace Bookshelf.Controllers
     public class BookController : Controller
     {
         private readonly AuthorService _authorService ; //Bad example, create an object of the authorservice class
-        //private readonly AuthorService _authorService; 
+        
         private readonly BookService _bookService;
 
-        public BookController(BookService bookService,   AuthorService authorservice)
+        public BookController(BookService bookService, AuthorService authorservice)
         {
             _bookService = bookService;
             _authorService = authorservice;
@@ -38,15 +38,18 @@ namespace Bookshelf.Controllers
         public IActionResult AddBook()
         {
             List<AuthorModel> authorsdd = _authorService.GetAuthorsDD();
+            List<SubjectModel> subjects = _bookService.GetAllSubjects();
 
+            
             var model = new CreateBookViewModel
             {
-                ExistingAuthors = authorsdd
+                ExistingAuthors = authorsdd,
+                BookSubjects = subjects
             };
             
      
 
-            return View();
+            return View(model);
         }
 
 
@@ -73,7 +76,7 @@ namespace Bookshelf.Controllers
 
 
             CreateBookModel book = new CreateBookModel(Book.Title, Book.AuthorId, Book.SelectedGenres,
-                Book.Description, Book.ReleaseDate, Book.Publisher);
+                Book.Description, Book.ReleaseDate, Book.Publisher, Book.BookSubjects);
 
             try 
             { 
@@ -85,6 +88,7 @@ namespace Bookshelf.Controllers
                 ModelState.AddModelError(string.Empty, exception.Message);
 
                 Book.ExistingAuthors = _authorService.GetAuthorsDD();
+                Book.BookSubjects = _bookService.GetAllSubjects();
 
                 return View(Book);
             }

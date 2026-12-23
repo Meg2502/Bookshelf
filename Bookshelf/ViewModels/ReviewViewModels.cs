@@ -6,7 +6,7 @@ namespace Bookshelf.ViewModels
 {
     public class CreateReviewViewModel
     {
-        public UserModel User { get; set; }
+        public int UserId { get; set; }
 
         [Required]
         public BookModel Book { get; set; }

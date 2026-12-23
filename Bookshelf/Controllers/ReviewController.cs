@@ -45,7 +45,7 @@ namespace Bookshelf.Controllers
             CreateReviewViewModel viewModel = new CreateReviewViewModel();
 
             viewModel.Book = book;
-            viewModel.User = user;
+            viewModel.UserId = user.Id;
 
             //todo get userid
             return View(viewModel);
@@ -64,7 +64,7 @@ namespace Bookshelf.Controllers
 
             
 
-            ReviewModel newreview = new ReviewModel(review.User, review.Book, review.StoryRating, review.CharacterRating,
+            ReviewModel newreview = new ReviewModel(review.UserId, review.Book, review.StoryRating, review.CharacterRating,
                 review.WritingRating, review.OriginalityRating, review.Spoiler, review.Visibility, review.WrittenReview);
             try
             {
