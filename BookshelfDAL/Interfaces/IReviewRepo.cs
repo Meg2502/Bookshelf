@@ -9,7 +9,8 @@ namespace BookshelfDAL.Interfaces
     {
         void AddReview(ReviewDTO dto);
         bool ReviewExists(int bookid, int userid);
-        //List<ReviewDTO> GetAllUserReviews(int userid);
+
+        List<ReviewDTO> GetAllUserReviews(int userid);
         
     }
 }

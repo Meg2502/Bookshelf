@@ -121,7 +121,7 @@ namespace BookshelfDAL.Repos
                                 CharacterRating = reader.GetInt32(3),
                                 WritingRating = reader.GetInt32(4),
                                 OriginalityRating = reader.GetInt32(5),
-                                OverallRating = reader.GetDecimal(6),
+                                OverallRating = reader.GetDouble(6),
                                 WrittenReview = reader.IsDBNull(7) ? string.Empty : reader.GetString(7),
                                 Spoiler = reader.GetBoolean(8),
                                 Visibility = reader.GetInt32(9),
